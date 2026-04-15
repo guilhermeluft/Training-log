@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Training Log">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="description" content="Training Log - Acompanhamento de treinos">
+<title>Training Log</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0a0f;--card:#111116;--detail:#0d0d14;--input-bg:#1a1a2f;--border:#252540;--border2:#1a1a22;--gold:#ffd700;--blue:#4a9bd9;--green:#4ad98f;--orange:#ff8c00;--red:#ff6b6b;--white:#e0e0e0;--gray:#888;--dim:#555;--font:'JetBrains Mono','SF Mono','Fira Code','Courier New',monospace}
+body{background:var(--bg);color:var(--white);font-family:var(--font);font-size:13px;min-height:100vh;min-height:100dvh;overscroll-behavior:none}
+input,textarea,button{font-family:var(--font)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.app{max-width:520px;margin:0 auto;padding:12px 12px 80px;padding-top:max(12px,env(safe-area-inset-top))}
+.header{text-align:center;margin-bottom:16px;position:relative}
+.save-ind{position:absolute;top:4px;right:4px;font-size:10px;color:transparent;transition:color .3s}
+.save-ind.active{color:var(--green)}
+h1{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:3px}
+.week-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
+.nav-btn{background:none;border:1px solid #333;color:var(--gray);padding:4px 10px;cursor:pointer;font-size:14px;border-radius:4px}
+.week-label{color:#aaa;font-size:12px;min-width:130px;text-align:center}
+.prog-bar{background:var(--input-bg);border-radius:6px;height:8px;margin:8px 0 16px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:6px;transition:width .4s}
+.prog-text{font-size:10px;color:#666;text-align:center;margin-bottom:12px}
+.day-card{border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:all .2s;border:1px solid var(--border2)}
+.day-card.acad{border-left:3px solid var(--blue)}
+.day-card.corr{border-left:3px solid var(--green)}
+.day-card.done{opacity:.6;border-left-color:var(--green)}
+.day-card.active{opacity:1}
+.day-card.active.acad{background:#111833;border-color:#1a3a5c}
+.day-card.active.corr{background:#0f2618;border-color:#1a5c3a}
+.day-header{display:flex;justify-content:space-between;align-items:center}
+.day-label{font-size:13px;font-weight:700;margin:0}
+.day-label.acad{color:var(--blue)}
+.day-label.corr{color:var(--green)}
+.day-sub{font-size:10px;color:#666;margin:2px 0 0}
+.badge{font-size:9px;padding:2px 8px;border-radius:10px;background:#2a2a2a;color:var(--dim);font-weight:600}
+.badge.done{background:#1a3a1a;color:var(--green)}
+.detail{background:var(--detail);border:1px solid var(--input-bg);border-radius:8px;padding:14px;margin-bottom:8px}
+.ex-row{margin-bottom:14px}
+.ex-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ex-name{font-size:11px;color:#ccc;font-weight:600}
+.ex-reps{color:var(--dim);font-weight:400}
+.guide-btn{background:var(--input-bg);border:1px solid #333;color:var(--blue);font-size:9px;padding:2px 8px;border-radius:4px;cursor:pointer;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.sets-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 8px;align-items:center}
+.set-label{font-size:10px;color:var(--dim);text-align:center}
+.set-label.head{font-weight:600}
+.set-label.num{color:var(--blue)}
+.inp{background:var(--input-bg);border:1px solid var(--border);border-radius:4px;color:var(--gold);padding:6px 8px;font-size:12px;width:100%;text-align:center;outline:none}
+.inp:focus{border-color:var(--blue)}
+.run-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.field-label{font-size:10px;color:#666;margin-bottom:4px;display:block}
+.pace-disp{background:var(--input-bg);border:1px solid var(--border);border-radius:4px;padding:6px 8px;font-size:12px;color:var(--orange);text-align:center;min-height:29px;display:flex;align-items:center;justify-content:center}
+.notes{width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:4px;color:#aaa;padding:6px 8px;font-size:11px;resize:vertical;min-height:36px;outline:none;margin-top:6px}
+.check-btn{width:100%;padding:8px 0;border:1px solid #333;background:var(--card);color:var(--gray);font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;margin-top:8px;letter-spacing:1px}
+.check-btn.done{border-color:var(--green);background:#0f2618;color:var(--green)}
+.run-desc{font-size:10px;color:var(--dim);margin-bottom:10px;line-height:1.5;font-style:italic}
+.bottom-btn{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--input-bg);border:1px solid #333;color:var(--gray);padding:8px 20px;font-size:11px;cursor:pointer;border-radius:20px;z-index:10}
+.hist-panel{background:var(--detail);border:1px solid var(--input-bg);border-radius:8px;padding:14px;margin-top:12px}
+.hist-title{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:10px;letter-spacing:1px}
+.hist-week{display:flex;justify-content:space-between;padding:8px 10px;border-radius:4px;cursor:pointer;margin-bottom:4px;border:1px solid transparent}
+.hist-week.current{background:var(--input-bg);border-color:#333}
+.hist-week .label{font-size:11px;color:var(--gray)}
+.hist-week.current .label{color:var(--gold)}
+.hist-week .id{font-size:10px;color:var(--dim)}
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:1000;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#111118;border-radius:16px 16px 0 0;width:100%;max-width:520px;max-height:85vh;max-height:85dvh;overflow-y:auto;padding:20px 16px 32px;animation:slideUp .25s ease-out;-webkit-overflow-scrolling:touch}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.modal-title{font-size:14px;font-weight:800;color:var(--gold);padding-right:12px}
+.modal-close{background:var(--input-bg);border:1px solid #333;color:var(--gray);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.guide-section{margin-bottom:14px}
+.guide-label{font-size:9px;font-weight:800;letter-spacing:2px;margin-bottom:4px}
+.guide-text{font-size:12px;color:#ccc;line-height:1.6;background:var(--bg);border-radius:6px;padding:8px 10px;border-left:2px solid transparent}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+const GUIDE={goblet:{name:"Agachamento Goblet (Haltere)",muscles:"Quadriceps, gluteos, core",setup:"Segure um haltere na vertical, com as duas maos na parte superior (formato de calice), contra o peito. Pes na largura dos ombros, pontas levemente viradas para fora.",exec:"Inspire e desca flexionando quadris e joelhos simultaneamente, como se fosse sentar numa cadeira. Mantenha o peito erguido e cotovelos apontando para baixo (entre os joelhos). Desca ate as coxas ficarem paralelas ao chao ou um pouco abaixo. Expire e empurre o chao com os pes inteiros para subir, contraindo gluteos no topo.",errors:"Joelhos cedendo para dentro (valgo). Inclinar o tronco excessivamente para frente. Tirar os calcanhares do chao. Perder a postura ereta do torso.",tips:"O haltere funciona como contrapeso e te ajuda a manter a postura. Otimo exercicio para iniciantes. Comece com 8-10kg e aumente gradualmente."},supino:{name:"Supino Reto com Halteres",muscles:"Peitoral, deltoides anterior, triceps",setup:"Deite no banco plano com os pes firmes no chao. Segure um haltere em cada mao na altura do peito, bracos estendidos acima dos ombros, palmas viradas para os pes.",exec:"Inspire e desca os halteres controladamente ate os cotovelos ficarem na linha do peito (~90 graus). Os cotovelos devem ficar a ~45 graus do tronco. Expire e empurre os halteres para cima, juntando levemente no topo sem bater.",errors:"Abrir os cotovelos a 90 graus (sobrecarrega o ombro). Arquear excessivamente a lombar. Descer rapido demais sem controle. Nao manter as escapulas retraidas.",tips:"Antes de iniciar, aperte as escapulas uma contra a outra e mantenha durante toda a serie. Isso estabiliza o ombro e ativa mais o peitoral."},desenv:{name:"Desenvolvimento com Halteres (Sentado)",muscles:"Deltoides (ombros), triceps, trapezio superior",setup:"Sente no banco a 90 graus (ou levemente inclinado a ~85). Halteres na altura dos ombros, palmas viradas para frente, cotovelos abaixo dos punhos.",exec:"Expire e empurre os halteres para cima, estendendo os bracos sem travar os cotovelos completamente. Os halteres se aproximam levemente no topo. Inspire e desca controladamente ate os halteres voltarem a altura das orelhas.",errors:"Arquear a lombar (sinal de carga excessiva). Empurrar os halteres para frente em vez de para cima. Nao descer o suficiente. Inclinar o corpo para ajudar.",tips:"Use o encosto do banco como suporte para proteger a lombar. Se nao consegue manter a postura, diminua a carga."},legpress:{name:"Leg Press 45 Graus",muscles:"Quadriceps, gluteos, isquiotibiais",setup:"Sente na maquina com as costas e lombar totalmente apoiadas no encosto. Pes na plataforma na largura dos ombros, posicionados no meio da plataforma.",exec:"Destrave a plataforma e desca controladamente flexionando os joelhos ate ~90 graus. Empurre a plataforma para cima sem travar os joelhos no final. Mantenha os pes inteiros na plataforma o tempo todo.",errors:"Tirar a lombar do encosto. Travar os joelhos na extensao completa. Colocar os pes muito baixo na plataforma. Usar amplitude muito curta.",tips:"Pes mais altos = mais gluteo e posterior. Pes mais baixos = mais quadriceps. Para iniciante, mantenha no meio. Comece com carga leve."},triceps:{name:"Triceps Pulley (Corda)",muscles:"Triceps (cabeca lateral e medial)",setup:"Em pe de frente para o pulley alto. Segure a corda com as duas maos, cotovelos colados ao lado do corpo, antebraco paralelo ao chao.",exec:"Expire e estenda os bracos para baixo, abrindo a corda nas pontas. Contraia o triceps no ponto mais baixo por 1 segundo. Inspire e retorne controladamente ate o antebraco ficar paralelo ao chao.",errors:"Mover os cotovelos para frente e para tras. Usar o corpo para ajudar a puxar. Nao abrir a corda no final. Soltar o peso rapido na volta.",tips:"Mantenha os cotovelos grudados no corpo. Todo o movimento vem do antebraco. Nao precisa de carga pesada."},prancha:{name:"Prancha Abdominal",muscles:"Core (reto abdominal, transverso, obliquos), estabilizadores",setup:"Apoie os antebracos no chao (cotovelos abaixo dos ombros) e as pontas dos pes. Corpo em linha reta dos ombros aos calcanhares.",exec:"Contraia o abdomen como se fosse receber um soco na barriga. Aperte os gluteos. Mantenha a posicao sem deixar o quadril subir ou descer. Respire normalmente.",errors:"Quadril subindo (formato de V invertido). Quadril descendo e lombar arqueando. Olhar para frente (olhe para o chao). Prender a respiracao.",tips:"Se 30s for facil, aumente para 40-45s. Se for dificil, comece com 20s. Qualidade > tempo. Quando a forma cede, pare."},stiff:{name:"Stiff com Halteres",muscles:"Isquiotibiais, gluteos, eretores da coluna",setup:"Em pe, pes na largura dos quadris. Segure um haltere em cada mao a frente das coxas, palmas viradas para o corpo. Joelhos levemente flexionados.",exec:"Inspire e empurre o quadril para tras (hip hinge), deslizando os halteres pela frente das pernas. Mantenha as costas retas e o peito aberto. Desca ate sentir alongamento nos isquiotibiais. Expire e retorne apertando os gluteos no topo.",errors:"Arredondar as costas (o erro mais perigoso). Flexionar demais os joelhos. Levantar com a lombar em vez dos gluteos. Afastar os halteres do corpo.",tips:"Pense em 'empurrar a parede de tras com o quadril'. Os halteres devem quase raspar nas pernas. Essencial para corredores."},puxada:{name:"Puxada Frontal (Pulley)",muscles:"Dorsal (latissimo), biceps, romboides",setup:"Sente na maquina com as coxas travadas sob o apoio. Segure a barra com pegada pronada, maos um pouco mais largas que os ombros.",exec:"Incline o tronco levemente para tras (~10-15 graus). Expire e puxe a barra em direcao ao peito alto, liderando com os cotovelos para baixo e para tras. Aperte as escapulas. Inspire e retorne controladamente.",errors:"Inclinar excessivamente o tronco para tras. Puxar com os biceps em vez das costas. Nao estender completamente os bracos na volta. Puxar a barra atras da cabeca.",tips:"Imagine que esta tentando colocar os cotovelos nos bolsos de tras da calca. Isso ativa as costas em vez dos biceps."},remada_barra:{name:"Remada Curvada com Barra",muscles:"Dorsal, romboides, trapezio, biceps, eretores",setup:"Em pe, pes na largura dos ombros. Segure a barra com pegada pronada, maos um pouco mais largas que os ombros. Flexione o quadril ate o tronco ficar a ~45 graus.",exec:"Expire e puxe a barra em direcao ao abdomen baixo (umbigo), liderando com os cotovelos. Aperte as escapulas no topo por 1 segundo. Inspire e desca controladamente.",errors:"Arredondar as costas. Usar impulso do corpo. Puxar muito alto (em direcao ao peito). Nao manter a posicao do tronco estavel.",tips:"Mantenha o core contraido o tempo todo para proteger a lombar. Se a lombar dor, diminua a carga. Fundamental para postura."},rosca:{name:"Rosca Direta com Barra",muscles:"Biceps, braquial, braquiorradial",setup:"Em pe, pes na largura dos ombros. Segure a barra com pegada supinada (palmas para cima), maos na largura dos ombros. Bracos estendidos, cotovelos ao lado do corpo.",exec:"Expire e flexione os cotovelos, subindo a barra em arco ate a altura dos ombros. Mantenha os cotovelos fixos. Contraia o biceps no topo por 1 segundo. Inspire e desca controladamente (~2-3s).",errors:"Balancar o corpo para subir a carga. Mover os cotovelos para frente. Usar carga excessiva. Descer rapido demais.",tips:"Menos carga com forma perfeita > mais carga com impulso. Controle a descida."},facepull:{name:"Face Pull (Cabo)",muscles:"Deltoides posterior, romboides, rotadores externos",setup:"Pulley na altura do rosto. Use a corda dupla. Segure uma ponta em cada mao com pegada neutra. De um passo atras para criar tensao.",exec:"Expire e puxe a corda em direcao ao rosto, abrindo os cotovelos para os lados e para tras. No ponto final, maos ao lado das orelhas, cotovelos a 90 graus. Aperte as escapulas. Retorne controladamente.",errors:"Usar carga pesada demais. Nao abrir os cotovelos. Inclinar o corpo para tras. Nao completar a amplitude.",tips:"Essencial para saude do ombro e postura. Corredores tendem a ter ombros enrolados, o face pull corrige isso. Carga leve e muitas reps."},panturrilha:{name:"Panturrilha em Pe (Maquina)",muscles:"Gastrocnemio, soleo",setup:"Posicione os ombros sob os apoios da maquina. Pontas dos pes na plataforma, calcanhares suspensos. Pernas estendidas, joelhos levemente flexionados.",exec:"Desca os calcanhares o maximo possivel. Expire e suba na ponta dos pes o mais alto que conseguir. Segure no topo por 1-2 segundos. Inspire e desca controladamente.",errors:"Amplitude parcial (o erro mais comum). Subir e descer rapido. Flexionar os joelhos. Nao fazer alongamento completo embaixo.",tips:"Panturrilha forte = menos risco de lesao na corrida (canelite, fascite plantar, tendinite de Aquiles). Amplitude completa mesmo com menos carga."},bulgaro:{name:"Agachamento Bulgaro (Halteres)",muscles:"Quadriceps, gluteos, estabilizadores do quadril",setup:"De costas para um banco. Apoie o peito do pe de tras no banco. Pe da frente a ~60-70cm do banco. Haltere em cada mao ao lado do corpo.",exec:"Inspire e desca flexionando o joelho da frente ate a coxa ficar paralela ao chao. O joelho de tras desce sem tocar o chao. Tronco ereto. Expire e empurre com o pe da frente. Complete um lado antes de trocar.",errors:"Pe muito perto do banco. Pe muito longe. Inclinar o tronco para frente. Joelho cedendo para dentro.",tips:"O exercicio unilateral mais eficiente para corredores. Corrige desequilibrios entre pernas. Comece sem peso ate dominar o equilibrio."},supino_inc:{name:"Supino Inclinado com Halteres",muscles:"Peitoral superior, deltoides anterior, triceps",setup:"Banco inclinado a ~30-45 graus. Deite com os pes firmes no chao. Halteres na altura do peito alto, bracos estendidos, palmas para frente.",exec:"Inspire e desca os halteres controladamente ate os cotovelos na linha do peito. Cotovelos a ~45 graus do tronco. Expire e empurre para cima, juntando levemente no topo.",errors:"Banco muito inclinado (>45 graus vira desenvolvimento). Arquear a lombar. Escapulas nao retraidas. Descer rapido.",tips:"Mesma mecanica do supino reto, mas enfatiza o peitoral superior. Complementa o supino reto de terca."},remada_uni:{name:"Remada Unilateral (Haltere)",muscles:"Dorsal, romboides, biceps",setup:"Apoie o joelho e a mao do mesmo lado no banco. Pe do outro lado no chao, tronco paralelo ao chao. Segure o haltere com a mao livre, braco estendido.",exec:"Expire e puxe o haltere em direcao ao quadril, liderando com o cotovelo. Aperte a escapula no topo. Inspire e desca controladamente. Complete um lado antes de trocar.",errors:"Rotacionar o tronco. Puxar em direcao ao ombro. Nao estender o braco na volta. Usar impulso.",tips:"Excelente para corrigir assimetrias. Maior amplitude que a remada com barra. Mantenha o core firme."},elev_lat:{name:"Elevacao Lateral",muscles:"Deltoides medial (lateral do ombro)",setup:"Em pe, pes na largura dos ombros. Haltere leve em cada mao ao lado do corpo, palmas para dentro. Cotovelos levemente flexionados.",exec:"Expire e eleve os bracos para os lados ate a altura dos ombros. Mantenha os cotovelos levemente flexionados e fixos. Imagine que esta derramando agua de dois copos. Inspire e desca controladamente.",errors:"Subir acima dos ombros. Usar impulso do corpo. Bracos completamente retos. Encolher os ombros.",tips:"Exercicio de isolamento, carga leve. Se precisa balancar o corpo, o peso esta pesado demais. Ombros para baixo o tempo todo."},farmer:{name:"Farmer's Walk",muscles:"Core, trapezio, antebraco, estabilizadores do corpo inteiro",setup:"Segure um haltere pesado em cada mao ao lado do corpo. Pes na largura dos quadris. Ombros para tras e para baixo. Peito aberto.",exec:"Caminhe em linha reta com passos curtos e controlados. Postura ereta, olhando para frente. Core contraido. Ombros estaveis. Caminhe 30 metros, descanse, repita.",errors:"Inclinar o tronco para um lado. Passos longos demais. Ombros subindo. Perder a postura ereta.",tips:"Exercicio funcional completo. Trabalha grip, core, postura, tudo ao mesmo tempo. Use a carga mais pesada que conseguir manter com boa postura."},abd_infra:{name:"Abdominal Infra (Elevacao de Pernas)",muscles:"Reto abdominal (enfase inferior), flexores do quadril",setup:"Deite no chao ou banco, maos ao lado do corpo. Pernas estendidas ou levemente flexionadas.",exec:"Expire e eleve as pernas ate ~90 graus. Mantenha a lombar pressionada contra o chao/banco. Inspire e desca controladamente sem deixar os pes tocarem o chao.",errors:"Arquear a lombar (o erro mais arriscado). Usar impulso. Descer rapido demais. Prender a respiracao.",tips:"Se for dificil, flexione os joelhos. Mantenha a lombar colada no chao. Se a lombar descolar, pare a serie."},prancha_lat:{name:"Prancha Lateral",muscles:"Obliquos, gluteo medio, estabilizadores do quadril",setup:"Deite de lado, apoiado no antebraco (cotovelo abaixo do ombro) e na lateral do pe de baixo. Corpo em linha reta.",exec:"Eleve o quadril ate formar uma linha reta dos ombros aos pes. Contraia o obliquo e o gluteo. Mantenha sem deixar o quadril cair. Respire normalmente. Faca um lado, descanse, troque.",errors:"Quadril caindo. Rotacionar o tronco. Cotovelo muito a frente ou atras. Prender a respiracao.",tips:"Essencial para estabilidade do quadril na corrida. Gluteo medio fraco e uma das principais causas de lesao em corredores. Se 30s for facil, aumente para 40s."}};
+
+const DAYS={terca:{label:"TERCA",subtitle:"Full Body A - Empurrar + Pernas",type:"academia",exercises:[{id:"goblet",name:"Agachamento Goblet",sets:3,reps:"10"},{id:"supino",name:"Supino Reto c/ Halteres",sets:3,reps:"10"},{id:"desenv",name:"Desenvolvimento Sentado",sets:3,reps:"10"},{id:"legpress",name:"Leg Press 45",sets:3,reps:"12"},{id:"triceps",name:"Triceps Pulley Corda",sets:2,reps:"12"},{id:"prancha",name:"Prancha Abdominal",sets:3,reps:"30s"}]},quarta:{label:"QUARTA",subtitle:"Corrida Intervalado",type:"corrida",workout:"Fartlek: 10min aquec + 6x(2min forte + 2min trote) + 6min desaquec"},sexta:{label:"SEXTA",subtitle:"Full Body B - Puxar + Pernas",type:"academia",exercises:[{id:"stiff",name:"Stiff c/ Halteres",sets:3,reps:"10"},{id:"puxada",name:"Puxada Frontal",sets:3,reps:"10"},{id:"remada_barra",name:"Remada Curvada Barra",sets:3,reps:"10"},{id:"rosca",name:"Rosca Direta Barra",sets:2,reps:"12"},{id:"facepull",name:"Face Pull Cabo",sets:3,reps:"15"},{id:"panturrilha",name:"Panturrilha em Pe",sets:3,reps:"15"}]},sabado:{label:"SABADO",subtitle:"Full Body C - Forca + Funcional",type:"academia",exercises:[{id:"bulgaro",name:"Agachamento Bulgaro",sets:3,reps:"10/lado"},{id:"supino_inc",name:"Supino Inclinado Halteres",sets:3,reps:"10"},{id:"remada_uni",name:"Remada Unilateral",sets:3,reps:"10/lado"},{id:"elev_lat",name:"Elevacao Lateral",sets:3,reps:"12"},{id:"farmer",name:"Farmer's Walk",sets:3,reps:"30m"},{id:"abd_infra",name:"Abdominal Infra",sets:3,reps:"12"},{id:"prancha_lat",name:"Prancha Lateral",sets:2,reps:"30s/lado"}]},domingo:{label:"DOMINGO",subtitle:"Corrida Longa",type:"corrida",workout:"Pace 5:50-6:20/km. Hidratacao a cada 30min."}};
+
+const ORDER=["terca","quarta","sexta","sabado","domingo"];
+
+const LS={
+  load(wk){try{const d=localStorage.getItem("t:"+wk);return d?JSON.parse(d):null}catch{return null}},
+  save(wk,data){try{localStorage.setItem("t:"+wk,JSON.stringify(data))}catch(e){console.error(e)}},
+  weeks(){const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("t:"))keys.push(k.slice(2))}return keys.sort().reverse()}
+};
+
+function getWeekId(date){const d=new Date(date),day=d.getDay(),diff=d.getDate()-day+(day===0?-6:1);const m=new Date(d.setDate(diff));return`${m.getFullYear()}-W${String(Math.ceil(((m-new Date(m.getFullYear(),0,1))/864e5+1)/7)).padStart(2,"0")}`}
+function fmtWeek(wk){const[y,w]=wk.split("-W");const j=new Date(parseInt(y),0,1),days=(parseInt(w)-1)*7;const ws=new Date(j);ws.setDate(j.getDate()+days-j.getDay()+1);const we=new Date(ws);we.setDate(ws.getDate()+6);const f=d=>`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;return`${f(ws)} - ${f(we)}`}
+function emptyWeek(){const d={};ORDER.forEach(dk=>{const c=DAYS[dk];if(c.type==="academia")d[dk]={done:false,exercises:c.exercises.map(e=>({id:e.id,sets:Array.from({length:e.sets},()=>({weight:"",reps:""}))})),notes:""};else d[dk]={done:false,distance:"",time:"",pace:"",notes:""}});return d}
+
+let state={week:getWeekId(new Date()),data:null,active:null,view:"week",guide:null,saving:false};
+state.data=LS.load(state.week)||emptyWeek();
+
+function save(){state.saving=true;render();LS.save(state.week,state.data);setTimeout(()=>{state.saving=false;render()},600)}
+function setWeek(wk){state.week=wk;state.data=LS.load(wk)||emptyWeek();state.active=null;state.view="week";render()}
+function navWeek(dir){const[y,w]=state.week.split("-W").map(Number);let nw=w+dir,ny=y;if(nw<1){ny--;nw=52}if(nw>52){ny++;nw=1}setWeek(`${ny}-W${String(nw).padStart(2,"0")}`)}
+
+function h(tag,attrs,...children){const el=document.createElement(tag);if(attrs)Object.entries(attrs).forEach(([k,v])=>{if(k==="onclick"||k==="oninput"||k==="onchange")el[k]=v;else if(k==="className")el.className=v;else if(k==="style"&&typeof v==="object")Object.assign(el.style,v);else el.setAttribute(k,v)});children.flat().forEach(c=>{if(c==null)return;el.appendChild(typeof c==="string"?document.createTextNode(c):c)});return el}
+
+function renderGuide(id){
+  const g=GUIDE[id];if(!g)return;
+  const secs=[{l:"MUSCULOS",t:g.muscles,c:"var(--blue)"},{l:"POSICAO INICIAL",t:g.setup,c:"var(--green)"},{l:"EXECUCAO",t:g.exec,c:"var(--gold)"},{l:"ERROS COMUNS",t:g.errors,c:"var(--red)"},{l:"DICAS",t:g.tips,c:"var(--orange)"}];
+  const bg=h("div",{className:"modal-bg",onclick:()=>{state.guide=null;render()}},
+    h("div",{className:"modal",onclick:e=>e.stopPropagation()},
+      h("div",{className:"modal-header"},
+        h("div",{className:"modal-title"},g.name),
+        h("button",{className:"modal-close",onclick:()=>{state.guide=null;render()}},"✕")
+      ),
+      ...secs.map(s=>h("div",{className:"guide-section"},
+        h("div",{className:"guide-label",style:{color:s.c}},s.l),
+        h("div",{className:"guide-text",style:{borderLeftColor:s.c+"33"}},s.t)
+      ))
+    )
+  );
+  return bg;
+}
+
+function renderAcademia(dk){
+  const cfg=DAYS[dk],dd=state.data[dk];
+  return h("div",{className:"detail"},
+    ...cfg.exercises.map((ex,ei)=>h("div",{className:"ex-row"},
+      h("div",{className:"ex-header"},
+        h("span",{className:"ex-name"},ex.name+" ",h("span",{className:"ex-reps"},"("+ex.reps+")")),
+        h("button",{className:"guide-btn",onclick:e=>{e.stopPropagation();state.guide=ex.id;render()}},"? GUIA")
+      ),
+      h("div",{className:"sets-grid"},
+        h("div",{className:"set-label"},""),
+        h("div",{className:"set-label head"},"Carga (kg)"),
+        h("div",{className:"set-label head"},"Reps"),
+        ...dd.exercises[ei].sets.flatMap((s,si)=>[
+          h("div",{className:"set-label num"},"S"+(si+1)),
+          h("input",{className:"inp",type:"number",inputMode:"decimal",placeholder:"-",value:s.weight,oninput:e=>{dd.exercises[ei].sets[si].weight=e.target.value;save()}}),
+          h("input",{className:"inp",type:"number",inputMode:"numeric",placeholder:ex.reps,value:s.reps,oninput:e=>{dd.exercises[ei].sets[si].reps=e.target.value;save()}})
+        ])
+      )
+    )),
+    h("textarea",{className:"notes",placeholder:"Notas (sensacoes, ajustes, dores...)",value:dd.notes,oninput:e=>{dd.notes=e.target.value;save()}}),
+    h("button",{className:"check-btn"+(dd.done?" done":""),onclick:()=>{dd.done=!dd.done;save()}},dd.done?"✓ CONCLUIDO":"MARCAR CONCLUIDO")
+  );
+}
+
+function renderCorrida(dk){
+  const cfg=DAYS[dk],dd=state.data[dk];
+  function calcPace(){
+    const dist=parseFloat(dd.distance),tp=(dd.time||"").split(":");
+    if(tp.length===2&&dist>0){const tm=parseInt(tp[0])*60+parseInt(tp[1]);if(tm>0){const ps=Math.round(tm/dist);dd.pace=Math.floor(ps/60)+":"+String(ps%60).padStart(2,"0")}}
+  }
+  return h("div",{className:"detail"},
+    h("div",{className:"run-desc"},cfg.workout),
+    h("div",{className:"run-grid"},
+      h("div",{},h("span",{className:"field-label"},"Distancia (km)"),h("input",{className:"inp",type:"number",inputMode:"decimal",step:"0.1",placeholder:"0.0",value:dd.distance,oninput:e=>{dd.distance=e.target.value;calcPace();save()}})),
+      h("div",{},h("span",{className:"field-label"},"Tempo (mm:ss)"),h("input",{className:"inp",type:"text",inputMode:"text",placeholder:"00:00",value:dd.time,oninput:e=>{dd.time=e.target.value;calcPace();save()}}))
+    ),
+    h("div",{},h("span",{className:"field-label"},"Pace medio (auto)"),h("div",{className:"pace-disp"},dd.pace?dd.pace+" /km":"-")),
+    h("textarea",{className:"notes",placeholder:"Notas (clima, sensacoes, terreno...)",value:dd.notes,oninput:e=>{dd.notes=e.target.value;save()}}),
+    h("button",{className:"check-btn"+(dd.done?" done":""),onclick:()=>{dd.done=!dd.done;save()}},dd.done?"✓ CONCLUIDO":"MARCAR CONCLUIDO")
+  );
+}
+
+function render(){
+  const app=document.getElementById("app");
+  const completed=ORDER.filter(d=>state.data[d]?.done).length;
+  app.innerHTML="";
+
+  if(state.guide)app.appendChild(renderGuide(state.guide));
+
+  const header=h("div",{className:"header"},
+    h("div",{className:"save-ind"+(state.saving?" active":"")},state.saving?"salvando...":""),
+    h("h1",{},"TRAINING LOG"),
+    h("div",{className:"week-nav"},
+      h("button",{className:"nav-btn",onclick:()=>navWeek(-1)},"◀"),
+      h("span",{className:"week-label"},fmtWeek(state.week)),
+      h("button",{className:"nav-btn",onclick:()=>navWeek(1)},"▶")
+    ),
+    h("div",{className:"prog-bar"},h("div",{className:"prog-fill",style:{width:(completed/5*100)+"%"}})),
+    h("div",{className:"prog-text"},completed+"/5 treinos concluidos")
+  );
+  app.appendChild(header);
+
+  if(state.view==="week"){
+    ORDER.forEach(dk=>{
+      const cfg=DAYS[dk],dd=state.data[dk],isAct=state.active===dk;
+      const card=h("div",{className:`day-card ${cfg.type==="academia"?"acad":"corr"}${dd.done?" done":""}${isAct?" active":""}`,onclick:()=>{state.active=isAct?null:dk;render()}},
+        h("div",{className:"day-header"},
+          h("div",{},h("p",{className:`day-label ${cfg.type==="academia"?"acad":"corr"}`},cfg.label),h("p",{className:"day-sub"},cfg.subtitle)),
+          h("span",{className:"badge"+(dd.done?" done":"")},dd.done?"FEITO":cfg.type==="academia"?"ACADEMIA":"CORRIDA")
+        )
+      );
+      app.appendChild(card);
+      if(isAct)app.appendChild(cfg.type==="academia"?renderAcademia(dk):renderCorrida(dk));
+    });
+  }
+
+  if(state.view==="history"){
+    const weeks=LS.weeks();if(!weeks.includes(state.week))weeks.unshift(state.week);weeks.sort().reverse();
+    const panel=h("div",{className:"hist-panel"},
+      h("div",{className:"hist-title"},"HISTORICO"),
+      ...weeks.slice(0,12).map(wk=>h("div",{className:"hist-week"+(wk===state.week?" current":""),onclick:()=>setWeek(wk)},
+        h("span",{className:"label"},fmtWeek(wk)),
+        h("span",{className:"id"},wk)
+      ))
+    );
+    app.appendChild(panel);
+  }
+
+  app.appendChild(h("button",{className:"bottom-btn",onclick:()=>{state.view=state.view==="history"?"week":"history";state.active=null;render()}},state.view==="history"?"← VOLTAR":"HISTORICO"));
+}
+
+render();
+
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

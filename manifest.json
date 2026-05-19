@@ -1,7 +1,7 @@
 {
   "name": "Training Log",
   "short_name": "Training",
-  "description": "Acompanhamento de treinos - Academia e Corrida",
+  "description": "Acompanhamento de treinos",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0a0a0f",

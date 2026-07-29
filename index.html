@@ -19,6 +19,7 @@ input,textarea,button,select{font-family:var(--font)}
 .header{text-align:center;margin-bottom:16px;position:relative}
 .save-ind{position:absolute;top:4px;right:4px;font-size:10px;color:transparent;transition:color .3s}.save-ind.active{color:var(--green)}
 h1{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:3px}
+.block-tag{font-size:9px;color:var(--dim);letter-spacing:2px;margin-top:3px}
 .week-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
 .nav-btn{background:none;border:1px solid #333;color:var(--gray);padding:4px 10px;cursor:pointer;font-size:14px;border-radius:4px}
 .week-label{color:#aaa;font-size:12px;min-width:130px;text-align:center}
@@ -34,6 +35,7 @@ h1{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:3px}
 .day-sub{font-size:10px;color:#666;margin:2px 0 0}
 .badge{font-size:9px;padding:2px 8px;border-radius:10px;background:#2a2a2a;color:var(--dim);font-weight:600}.badge.done{background:#1a3a1a;color:var(--green)}
 .detail{background:var(--detail);border:1px solid var(--input-bg);border-radius:8px;padding:14px;margin-bottom:8px}
+.day-note{font-size:10px;color:var(--dim);font-style:italic;line-height:1.5;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #1a1a22}
 .ex-row{margin-bottom:14px;border-bottom:1px solid #1a1a22;padding-bottom:12px}
 .ex-row:last-of-type{border-bottom:none}
 .ex-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:4px}
@@ -43,17 +45,21 @@ h1{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:3px}
 .swap-btn{background:var(--input-bg);border:1px solid #333;color:var(--purple);font-size:9px;padding:2px 8px;border-radius:4px;cursor:pointer;font-weight:700;white-space:nowrap}
 .swap-btn.active{background:#2a1a4a;border-color:var(--purple)}
 .swap-label{font-size:9px;color:var(--purple);margin-bottom:4px;font-weight:600;letter-spacing:.5px}
+.target{font-size:9px;color:var(--dim);margin-bottom:6px;line-height:1.4}
+.target b{color:var(--orange);font-weight:700}
+.target.hit b{color:var(--green)}
 .sets-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 8px;align-items:center}
 .set-label{font-size:10px;color:var(--dim);text-align:center}.set-label.head{font-weight:600}.set-label.num{color:var(--blue)}
 .inp{background:var(--input-bg);border:1px solid var(--border);border-radius:4px;color:var(--gold);padding:6px 8px;font-size:12px;width:100%;text-align:center;outline:none}.inp:focus{border-color:var(--blue)}
+.inp.ok{border-color:#2a5c3a}
 .run-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .field-label{font-size:10px;color:#666;margin-bottom:4px;display:block}
 .pace-disp{background:var(--input-bg);border:1px solid var(--border);border-radius:4px;padding:6px 8px;font-size:12px;color:var(--orange);text-align:center;min-height:29px;display:flex;align-items:center;justify-content:center}
 .notes{width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:4px;color:#aaa;padding:6px 8px;font-size:11px;resize:vertical;min-height:36px;outline:none;margin-top:6px}
 .check-btn{width:100%;padding:8px 0;border:1px solid #333;background:var(--card);color:var(--gray);font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;margin-top:8px;letter-spacing:1px}.check-btn.done{border-color:var(--green);background:#0f2618;color:var(--green)}
 .run-desc{font-size:10px;color:var(--dim);margin-bottom:10px;line-height:1.5;font-style:italic}
-.bottom-bar{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:12px;background:var(--bg);border-top:1px solid #1a1a22;z-index:10}
-.bottom-bar button{background:var(--input-bg);border:1px solid #333;color:var(--gray);padding:8px 16px;font-size:11px;cursor:pointer;border-radius:20px;font-family:var(--font)}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:12px;background:var(--bg);border-top:1px solid #1a1a22;z-index:10}
+.bottom-bar button{background:var(--input-bg);border:1px solid #333;color:var(--gray);padding:8px 12px;font-size:10px;cursor:pointer;border-radius:20px;font-family:var(--font)}
 .hist-panel{background:var(--detail);border:1px solid var(--input-bg);border-radius:8px;padding:14px;margin-top:12px}
 .hist-title{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:10px;letter-spacing:1px}
 .hist-week{display:flex;justify-content:space-between;padding:8px 10px;border-radius:4px;cursor:pointer;margin-bottom:4px;border:1px solid transparent}.hist-week.current{background:var(--input-bg);border-color:#333}
@@ -69,94 +75,104 @@ h1{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:3px}
 .export-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
 .export-row select,.export-row input{background:var(--input-bg);border:1px solid var(--border);color:var(--gold);padding:6px 8px;border-radius:4px;font-size:11px;font-family:var(--font)}
 .export-btn{background:var(--blue);border:none;color:#fff;padding:8px 16px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font);width:100%}
+.dp-tbl{width:100%;border-collapse:collapse;font-size:10px;margin:8px 0}
+.dp-tbl th{background:var(--input-bg);color:var(--gray);padding:5px 4px;text-align:center;font-weight:700;border:1px solid var(--border)}
+.dp-tbl td{padding:5px 4px;text-align:center;border:1px solid var(--border2);color:#bbb}
+.dp-tbl tr.hit td{color:var(--green);font-weight:700}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <script>
 const EX={
-goblet:{n:"Agachamento Goblet",m:"Quadriceps, gluteos, core",s:"Haltere na vertical contra o peito. Pes na largura dos ombros.",e:"Desca como se fosse sentar. Peito erguido, cotovelos entre os joelhos. Coxas paralelas ao chao. Empurre para subir.",er:"Joelhos para dentro. Tronco inclinado. Calcanhares saindo do chao.",t:"Comece com 8-10kg."},
-goblet_sub:{n:"Agachamento c/ Halteres no Ombro",m:"Quadriceps, gluteos, core",s:"Um haltere em cada ombro (apoiados nos deltoides). Pes na largura dos ombros.",e:"Mesma mecanica do goblet: desca ate coxas paralelas, empurre para subir.",er:"Halteres escorregando. Cotovelos caindo.",t:"Alternativa quando nao tem haltere pesado o suficiente para goblet. Permite mais carga total."},
-supino:{n:"Supino Reto c/ Halteres",m:"Peitoral, deltoides anterior, triceps",s:"Banco plano, pes firmes. Halteres acima dos ombros.",e:"Desca ate cotovelos na linha do peito (~45 graus). Empurre para cima.",er:"Cotovelos a 90 graus. Lombar arqueada. Escapulas nao retraidas.",t:"Aperte escapulas antes de iniciar."},
-supino_sub:{n:"Floor Press c/ Halteres",m:"Peitoral, triceps",s:"Deite no chao, joelhos flexionados, pes no chao. Halteres acima do peito.",e:"Desca ate os cotovelos tocarem o chao. Pause 1s. Empurre para cima.",er:"Bater os cotovelos no chao com forca. Nao pausar embaixo.",t:"Limita a amplitude, protege o ombro. Otimo quando o banco esta ocupado."},
-desenv:{n:"Desenvolvimento Sentado",m:"Deltoides, triceps, trapezio",s:"Banco a 90 graus. Halteres na altura dos ombros.",e:"Empurre para cima sem travar cotovelos. Desca ate orelhas.",er:"Lombar arqueada. Empurrar para frente.",t:"Use encosto do banco para proteger lombar."},
-desenv_sub:{n:"Arnold Press (Sentado)",m:"Deltoides (todas as cabecas), triceps",s:"Banco a 90 graus. Halteres na altura do queixo, palmas viradas para voce.",e:"Rotacione os pulsos para fora enquanto empurra para cima. No topo, palmas para frente. Desca revertendo a rotacao.",er:"Rotacao muito rapida. Carga excessiva.",t:"Trabalha todas as cabecas do deltoides num unico movimento. Substituto completo do desenvolvimento."},
-hipthrust:{n:"Glute Bridge c/ Barra",m:"Gluteo maximo, isquiotibiais, core",s:"Deite no chao, joelhos flexionados, pes na largura dos quadris. Barra sobre o quadril (com almofada).",e:"Empurre o quadril para cima ate corpo reto dos ombros aos joelhos. Aperte gluteos forte no topo 1-2s. Desca controladamente.",er:"Hiperestender lombar. Pes muito longe. Nao apertar gluteos.",t:"Sem maquina de hip thrust, o glute bridge no chao com barra e a melhor alternativa. Comece com peso corporal."},
-hipthrust_sub:{n:"Glute Bridge c/ Haltere",m:"Gluteo maximo, isquiotibiais",s:"Deite no chao, joelhos flexionados. Haltere apoiado no quadril com as maos.",e:"Mesma mecanica: empurre quadril para cima, aperte gluteos, desca.",er:"Mesmos erros: lombar hiperestendida, sem contracao no topo.",t:"Para quando a barra esta ocupada. Use o haltere mais pesado que conseguir segurar."},
-pallof:{n:"Pallof Press (Cabo)",m:"Core anti-rotacao",s:"De lado para o pulley na altura do peito. Pegada com duas maos no centro do peito.",e:"Estenda os bracos resistindo a rotacao. Segure 2-3s. Retorne ao peito.",er:"Girar o tronco. Carga pesada demais.",t:"Mais transferencia para corrida que prancha estatica."},
-pallof_sub:{n:"Bird Dog",m:"Core anti-rotacao, estabilizadores",s:"Quatro apoios: maos sob os ombros, joelhos sob os quadris. Coluna neutra.",e:"Estenda o braco direito a frente e a perna esquerda atras (opostos). Mantenha quadril nivelado. Segure 2s. Retorne. Troque o lado.",er:"Quadril rotacionando. Lombar arqueando. Mover rapido demais.",t:"Substituto quando o cabo esta ocupado. Trabalha anti-rotacao e estabilidade de forma similar ao pallof."},
-panturrilha:{n:"Panturrilha no Leg Press",m:"Gastrocnemio",s:"No leg press, so as pontas dos pes na plataforma. Pernas estendidas (nao trave joelhos).",e:"Empurre a plataforma com as pontas dos pes. Extensao maxima. Segure 1-2s. Retorne controladamente.",er:"Amplitude parcial. Travar joelhos. Velocidade excessiva.",t:"Mesmo principio da maquina especifica. Amplitude completa > carga."},
-panturrilha_sub:{n:"Panturrilha em Pe no Degrau",m:"Gastrocnemio",s:"Em pe num degrau ou step, calcanhares suspensos. Haltere em uma mao, outra mao segurando apoio.",e:"Desca calcanhares ao maximo. Suba na ponta dos pes ao maximo. Segure 1-2s.",er:"Amplitude parcial. Perder equilibrio.",t:"Alternativa quando o leg press esta ocupado. Faca unilateral (uma perna) para mais carga relativa."},
-panturrilha_sent:{n:"Panturrilha no Leg Press (Joelhos Flexionados)",m:"Soleo",s:"No leg press, pontas dos pes na plataforma. Mantenha os joelhos a ~90 graus (nao estenda as pernas).",e:"Com joelhos flexionados, empurre so com as pontas dos pes. Extensao maxima. Segure 1-2s.",er:"Estender as pernas (desativa o soleo). Amplitude parcial.",t:"Joelhos flexionados desativam o gastrocnemio e isolam o soleo. Mesmo principio da maquina sentado."},
-panturrilha_sent_sub:{n:"Panturrilha Sentado c/ Haltere",m:"Soleo",s:"Sentado num banco, pontas dos pes num step/degrau. Haltere pesado apoiado sobre os joelhos.",e:"Desca calcanhares ao maximo. Suba ao maximo. Segure 1-2s.",er:"Amplitude parcial. Haltere escorregando.",t:"Substituto caseiro da maquina sentado. Funciona bem com haltere pesado."},
-triceps_testa:{n:"Triceps Testa c/ Halteres",m:"Triceps (cabeca longa)",s:"Deite no banco. Halteres acima do peito, bracos estendidos, palmas viradas uma para a outra.",e:"Flexione os cotovelos descendo os halteres em direcao a testa/atras da cabeca. Cotovelos fixos apontando para o teto. Estenda de volta.",er:"Mover os cotovelos para frente. Carga excessiva. Descer rapido demais (risco para cotovelos).",t:"Melhor exercicio para cabeca longa do triceps. Comece leve."},
-triceps_testa_sub:{n:"Triceps Frances c/ Haltere",m:"Triceps (cabeca longa)",s:"Sentado ou em pe. Um haltere segurado com as duas maos atras da cabeca, cotovelos apontando para cima.",e:"Estenda os bracos para cima. Desca atras da cabeca controladamente. Cotovelos fixos.",er:"Cotovelos abrindo para os lados. Arquear a lombar.",t:"Alternativa com um unico haltere. Mesma mecanica, mais facil de executar."},
-stiff:{n:"Stiff c/ Halteres",m:"Isquiotibiais, gluteos, eretores",s:"Em pe, halteres a frente das coxas. Joelhos levemente flexionados.",e:"Empurre quadril para tras (hip hinge). Desca ate sentir alongamento. Retorne apertando gluteos.",er:"Arredondar costas. Flexionar demais joelhos.",t:"Halteres devem quase raspar nas pernas."},
-stiff_sub:{n:"Stiff c/ Barra",m:"Isquiotibiais, gluteos, eretores",s:"Barra a frente das coxas, pegada pronada na largura dos ombros.",e:"Mesma mecanica: hip hinge, desca com costas retas, retorne com gluteos.",er:"Mesmos erros: costas redondas, joelhos flexionando demais.",t:"Permite mais carga que halteres. Mesma tecnica."},
-puxada:{n:"Puxada Frontal",m:"Dorsal, biceps, romboides",s:"Coxas travadas. Pegada pronada mais larga que ombros.",e:"Puxe ao peito alto liderando com cotovelos. Aperte escapulas. Retorne.",er:"Inclinar demais. Puxar com biceps. Puxar atras da cabeca.",t:"Cotovelos nos bolsos de tras da calca."},
-puxada_sub:{n:"Pulldown c/ Corda",m:"Dorsal, biceps, romboides",s:"No mesmo pulley da puxada, use a corda dupla em vez da barra.",e:"Puxe a corda ate o peito, abrindo as maos nas pontas. Aperte escapulas.",er:"Mesmos da puxada frontal.",t:"Alternativa quando a barra da puxada esta ocupada. A corda permite rotacao natural do punho."},
-remada_barra:{n:"Remada Curvada c/ Barra",m:"Dorsal, romboides, trapezio, biceps",s:"Tronco a ~45 graus. Barra pendurada, pegada pronada.",e:"Puxe ao abdomen liderando com cotovelos. Aperte escapulas 1s. Desca.",er:"Costas redondas. Impulso. Puxar ao peito.",t:"Core contraido. Fundamental para postura."},
-remada_barra_sub:{n:"Remada c/ Halteres (Bilateral)",m:"Dorsal, romboides, trapezio, biceps",s:"Tronco a ~45 graus, haltere em cada mao pendurados.",e:"Puxe os dois halteres ao abdomen. Aperte escapulas. Desca.",er:"Mesmos: costas redondas, impulso.",t:"Alternativa quando a barra esta ocupada. Permite mais liberdade de movimento."},
-facepull:{n:"Face Pull (Cabo)",m:"Deltoides posterior, romboides, rotadores",s:"Pulley na altura do rosto. Corda dupla.",e:"Puxe ao rosto abrindo cotovelos. Maos ao lado das orelhas. Aperte escapulas.",er:"Carga pesada. Nao abrir cotovelos. Inclinar para tras.",t:"Essencial para saude do ombro. Carga leve, muitas reps."},
-facepull_sub:{n:"Reverse Fly c/ Halteres (Inclinado)",m:"Deltoides posterior, romboides",s:"Banco inclinado a ~30 graus, deite de barriga. Halteres pendurados, palmas viradas uma para a outra.",e:"Eleve os bracos para os lados ate altura dos ombros. Aperte escapulas no topo. Desca.",er:"Usar impulso. Subir demais. Carga pesada.",t:"Substituto quando o cabo esta ocupado. Mesmo padrao de movimento do face pull."},
-deadbug:{n:"Dead Bug",m:"Core anti-extensao",s:"Deite de costas. Bracos para cima. Joelhos a 90 graus. Lombar no chao.",e:"Estenda braco e perna opostos. Mantenha lombar colada. Retorne. Alterne. 1 rep = os dois lados.",er:"Lombar saindo do chao. Mover rapido. Nao controlar respiracao.",t:"Mais eficaz que prancha. Expire ao estender."},
-deadbug_sub:{n:"Bird Dog",m:"Core anti-extensao, estabilizadores",s:"Quatro apoios: maos sob ombros, joelhos sob quadris.",e:"Estenda braco e perna opostos. Quadril nivelado. Segure 2s. Alterne.",er:"Quadril rotacionando. Lombar arqueando.",t:"Alternativa ao dead bug, mesma logica de estabilizacao contralateral."},
-rosca_martelo:{n:"Rosca Martelo c/ Halteres",m:"Biceps, braquial, braquiorradial",s:"Em pe, haltere em cada mao, palmas viradas uma para a outra (pegada neutra). Cotovelos ao lado do corpo.",e:"Flexione cotovelos subindo halteres mantendo pegada neutra (nao gire os pulsos). Contraia no topo 1s. Desca controladamente.",er:"Balancar o corpo. Mover cotovelos. Carga excessiva.",t:"Pegada neutra trabalha mais o braquial e antebraco que a rosca supinada. Otimo para forca de grip (ajuda no farmer's walk e remadas)."},
-rosca_martelo_sub:{n:"Rosca Concentrada",m:"Biceps (pico)",s:"Sentado, cotovelo apoiado na face interna da coxa. Haltere em uma mao.",e:"Flexione o cotovelo subindo o haltere. Contraia no topo 1s. Desca controladamente. Complete um lado antes de trocar.",er:"Usar impulso do corpo. Mover o cotovelo da coxa.",t:"Isola o biceps completamente. Otimo substituto quando nao tem espaco para rosca em pe."},
-bulgaro:{n:"Agachamento Bulgaro",m:"Quadriceps, gluteos, estabilizadores",s:"Pe de tras no banco. Pe da frente a ~60-70cm. Halteres nas maos.",e:"Desca ate coxa paralela. Joelho de tras nao toca o chao. Empurre com pe da frente. Um lado por vez.",er:"Pe muito perto/longe. Tronco inclinado. Joelho para dentro.",t:"Melhor unilateral para corredores. Comece sem peso."},
-bulgaro_sub:{n:"Lunges c/ Halteres",m:"Quadriceps, gluteos, estabilizadores",s:"Em pe, haltere em cada mao. Pes juntos.",e:"De um passo a frente. Desca ate ambos joelhos a ~90 graus. Empurre de volta a posicao inicial. Alterne pernas.",er:"Passo muito curto. Joelho da frente passando da ponta do pe. Tronco inclinado.",t:"Mais facil de equilibrar que o bulgaro. Pode fazer estacionario (sem caminhar) se nao tiver espaco."},
-supino_inc:{n:"Supino Inclinado c/ Halteres",m:"Peitoral superior, deltoides, triceps",s:"Banco a ~30-45 graus. Pes firmes. Halteres acima do peito.",e:"Desca ate cotovelos na linha do peito. Empurre para cima.",er:"Banco >45 graus. Lombar arqueada. Escapulas nao retraidas.",t:"Enfatiza peitoral superior."},
-supino_inc_sub:{n:"Flexao Inclinada (Pes Elevados)",m:"Peitoral superior, deltoides, triceps, core",s:"Maos no chao na largura dos ombros. Pes elevados num banco.",e:"Desca ate peito quase tocar o chao. Corpo reto. Empurre de volta.",er:"Quadril subindo ou descendo. Nao descer o suficiente.",t:"Sem equipamento necessario. Pes mais altos = mais enfase no peitoral superior."},
-remada_uni:{n:"Remada Unilateral",m:"Dorsal, romboides, biceps",s:"Joelho e mao no banco. Haltere na outra mao.",e:"Puxe ao quadril com cotovelo. Aperte escapula. Desca. Um lado por vez.",er:"Rotacionar tronco. Puxar ao ombro. Impulso.",t:"Corrige assimetrias. Core firme."},
-remada_uni_sub:{n:"Remada Curvada Unilateral em Pe",m:"Dorsal, romboides, biceps",s:"Em pe, tronco a ~45 graus, mao livre apoiada no joelho ou banco. Haltere na outra mao.",e:"Mesma mecanica: puxe ao quadril, aperte escapula, desca.",er:"Mesmos: rotacionar, impulso.",t:"Para quando o banco esta ocupado. Exige mais estabilidade do core."},
-elev_lat:{n:"Elevacao Lateral",m:"Deltoides medial",s:"Em pe, halteres leves, palmas para dentro.",e:"Eleve para os lados ate ombros. Cotovelos fixos. Desca controladamente.",er:"Subir acima dos ombros. Impulso. Encolher ombros.",t:"Carga leve. Se precisa balancar, peso demais."},
-elev_lat_sub:{n:"Elevacao Lateral Sentado",m:"Deltoides medial",s:"Sentado no banco sem encosto. Halteres ao lado, palmas para dentro.",e:"Mesma mecanica: eleve para os lados ate ombros.",er:"Mesmos erros.",t:"Sentado elimina impulso do corpo. Forca execucao mais estrita. Otimo se voce tende a balancar em pe."},
-hipthrust_uni:{n:"Glute Bridge Unilateral",m:"Gluteo maximo, gluteo medio, estabilizadores",s:"Deite no chao, joelhos flexionados. Uma perna estendida a frente ou joelho ao peito.",e:"Empurre quadril para cima com uma perna. Aperte gluteo 1-2s. Desca. Um lado por vez.",er:"Quadril caindo para um lado. Hiperestender lombar.",t:"Corrige desequilibrios entre gluteos. Peso corporal e suficiente para iniciantes."},
-hipthrust_uni_sub:{n:"Step Up c/ Halteres",m:"Quadriceps, gluteos, estabilizadores",s:"De frente para um banco/step. Haltere em cada mao. Um pe em cima do banco.",e:"Empurre com o pe de cima para subir. Contraia gluteo no topo. Desca controladamente. Complete um lado antes de trocar.",er:"Empurrar com o pe de baixo (trapacear). Step muito alto.",t:"Trabalha gluteo e quadriceps unilateralmente. Alternativa funcional ao glute bridge."},
-farmer:{n:"Farmer's Walk",m:"Core, trapezio, antebraco, corpo inteiro",s:"Haltere pesado em cada mao. Ombros para tras. Peito aberto.",e:"Caminhe em linha reta, passos curtos. Core contraido. 30m, descanse, repita.",er:"Inclinar para um lado. Passos longos. Ombros subindo.",t:"Use a carga mais pesada com boa postura."},
-farmer_sub:{n:"Suitcase Carry",m:"Core anti-flexao lateral, obliquos, trapezio",s:"Haltere pesado em UMA mao so. Outra mao livre. Ombros nivelados.",e:"Caminhe em linha reta mantendo ombros nivelados (nao incline para o lado do peso). 30m, troque de mao, repita.",er:"Inclinar para o lado do peso. Compensar com o ombro oposto.",t:"Versao unilateral do farmer's walk. Trabalha mais os obliquos e anti-flexao lateral."},
-mergulho:{n:"Mergulho no Banco (Triceps)",m:"Triceps, deltoides anterior, peitoral",s:"Maos no banco atras de voce, dedos para frente. Pes no chao (iniciante) ou elevados em outro banco.",e:"Desca flexionando cotovelos ate ~90 graus. Cotovelos apontando para tras (nao para os lados). Empurre para subir.",er:"Cotovelos abrindo para os lados (sobrecarrega ombro). Descer demais. Ombros subindo.",t:"Exercicio composto para triceps. Pes no chao = mais facil. Pes elevados = mais dificil."},
-mergulho_sub:{n:"Kickback c/ Haltere",m:"Triceps",s:"Apoie joelho e mao no banco. Tronco paralelo ao chao. Haltere na outra mao, cotovelo a 90 graus.",e:"Estenda o braco para tras ate ficar reto. Contraia triceps 1s. Retorne a 90 graus.",er:"Mover o cotovelo. Usar impulso. Nao estender completamente.",t:"Exercicio de isolamento. Carga leve, foco na contracao."}
+bulgaro:{"n":"Agachamento Bulgaro c/ Halteres","m":"Quadriceps, gluteos, estabilizadores","s":"Pe de tras apoiado no banco. Pe da frente a ~60-70cm. Haltere em cada mao.","e":"Desca ate a coxa da frente ficar paralela. Joelho de tras nao toca o chao. Empurre com o pe da frente. Complete um lado antes de trocar.","er":"Pe muito perto ou muito longe do banco. Tronco inclinado. Joelho para dentro.","t":"Melhor unilateral para corredor. Progrida ate 8-10 reps limpas nas 3 series antes de subir carga."},
+bulgaro_sub:{"n":"Lunges c/ Halteres","m":"Quadriceps, gluteos, estabilizadores","s":"Em pe, haltere em cada mao, pes juntos.","e":"Passo a frente. Desca ate ambos joelhos a ~90 graus. Empurre de volta. Alterne pernas.","er":"Passo curto. Joelho da frente passando da ponta do pe. Tronco inclinado.","t":"Mais facil de equilibrar que o bulgaro. Pode fazer estacionario se faltar espaco."},
+supino:{"n":"Supino Reto c/ Halteres","m":"Peitoral, deltoides anterior, triceps","s":"Banco plano, pes firmes no chao. Halteres acima dos ombros. Escapulas retraidas.","e":"Desca ate os cotovelos na linha do peito (~45 graus em relacao ao tronco). Empurre para cima sem travar cotovelos.","er":"Cotovelos abertos a 90 graus. Lombar arqueada. Escapulas soltas.","t":"Aperte as escapulas antes da primeira rep e mantenha durante toda a serie."},
+supino_sub:{"n":"Floor Press c/ Halteres","m":"Peitoral, triceps","s":"Deite no chao, joelhos flexionados. Halteres acima do peito.","e":"Desca ate os cotovelos tocarem o chao. Pause 1s. Empurre para cima.","er":"Bater os cotovelos com forca. Nao pausar embaixo.","t":"Limita a amplitude e protege o ombro. Otimo quando o banco esta ocupado."},
+desenv:{"n":"Desenvolvimento Sentado c/ Halteres","m":"Deltoides, triceps, trapezio","s":"Banco com encosto a 90 graus. Halteres na altura dos ombros.","e":"Empurre para cima sem travar cotovelos. Desca controladamente ate a altura das orelhas.","er":"Lombar arqueada. Empurrar para frente em vez de para cima.","t":"Use o encosto para proteger a lombar. Nao encolha os ombros no topo."},
+desenv_sub:{"n":"Arnold Press (Sentado)","m":"Deltoides (todas as cabecas), triceps","s":"Banco a 90 graus. Halteres na altura do queixo, palmas viradas para voce.","e":"Rotacione os pulsos para fora enquanto empurra para cima. No topo, palmas para frente. Desca revertendo a rotacao.","er":"Rotacao rapida demais. Carga excessiva.","t":"Trabalha as tres cabecas do deltoides num movimento. Use ~20% menos carga que o desenvolvimento."},
+pullthrough:{"n":"Pull-through no Cabo","m":"Gluteo maximo, isquiotibiais, eretores","s":"Polia BAIXA com corda. De costas para o aparelho, corda passando entre as pernas. Ande 2-3 passos a frente para tensionar. Pes na largura dos ombros.","e":"Empurre o quadril para tras (hip hinge) deixando a corda descer entre as pernas. Costas retas. Volte estendendo o quadril e apertando os gluteos com forca no topo 1s.","er":"Agachar em vez de fazer hinge. Puxar com os bracos. Hiperestender a lombar no topo.","t":"Substitui o hip thrust sem precisar montar nada. Bracos sao so ganchos: o movimento e todo do quadril."},
+pullthrough_sub:{"n":"Stiff Unilateral c/ Haltere","m":"Isquiotibiais, gluteo maximo, gluteo medio, core","s":"Em pe numa perna. Haltere na mao do lado oposto. Perna livre estendida atras para contrapeso.","e":"Empurre o quadril para tras descendo o haltere. Costas retas, quadril nivelado. Retorne apertando o gluteo.","er":"Quadril rotacionando. Costas arredondadas. Perder equilibrio (segure num apoio se precisar).","t":"Alternativa quando o cabo esta ocupado. Trabalha extensao de quadril e estabilidade lateral juntas."},
+pant_pe:{"n":"Panturrilha em Pe no Leg Press","m":"Gastrocnemio","s":"No leg press, so as pontas dos pes na plataforma. Pernas estendidas (nao trave os joelhos).","e":"Empurre a plataforma com as pontas dos pes ate a extensao maxima. Segure 1-2s. Desca controladamente ate o maximo de alongamento.","er":"Amplitude parcial. Travar joelhos. Velocidade excessiva.","t":"Amplitude completa vale mais que carga. Joelho estendido enfatiza o gastrocnemio."},
+pant_pe_sub:{"n":"Panturrilha em Pe no Degrau c/ Haltere","m":"Gastrocnemio","s":"Em pe num degrau ou step, calcanhares suspensos. Haltere em uma mao, outra mao num apoio.","e":"Desca os calcanhares ao maximo. Suba na ponta dos pes ao maximo. Segure 1-2s.","er":"Amplitude parcial. Perder equilibrio.","t":"Faca unilateral (uma perna por vez) para mais carga relativa."},
+tri_overhead:{"n":"Triceps Overhead na Polia c/ Corda","m":"Triceps (enfase na cabeca longa)","s":"Polia ALTA ou media com corda. De costas para o aparelho. Corda atras da cabeca, cotovelos apontando para frente e para cima, ao lado das orelhas. Um pe a frente para estabilizar.","e":"Estenda os bracos para frente e para cima ate ficarem retos. Contraia 1s. Volte controladamente sentindo o alongamento atras da cabeca. Cotovelos ficam parados.","er":"Cotovelos abrindo para os lados. Cotovelos descendo (vira triceps comum). Lombar arqueando.","t":"Cotovelo acima da cabeca alonga a cabeca longa, que e a maior porcao do triceps. E por isso que este exercicio rende mais que o triceps na polia com cotovelo ao lado do corpo."},
+tri_overhead_sub:{"n":"Triceps Frances c/ Haltere","m":"Triceps (cabeca longa)","s":"Sentado com encosto. Um haltere segurado com as duas maos atras da cabeca, cotovelos apontando para cima.","e":"Estenda os bracos para cima. Desca atras da cabeca controladamente. Cotovelos fixos.","er":"Cotovelos abrindo. Lombar arqueando. Descer rapido.","t":"Mesma logica do overhead na polia, com um haltere so. Use quando a polia estiver ocupada."},
+ab_polia:{"n":"Abdominal na Polia Alta (Cable Crunch)","m":"Reto abdominal, obliquos","s":"Ajoelhado de frente para a polia ALTA com corda. Corda ao lado da cabeca, maos junto as orelhas. Quadril fixo.","e":"Flexione a COLUNA levando os cotovelos em direcao aos joelhos, enrolando o tronco. Expire e contraia forte 1s. Volte controladamente.","er":"Fazer hip hinge (dobrar no quadril) em vez de enrolar a coluna. Puxar com os bracos. Carga pesada demais.","t":"Melhor exercicio de abdomen com carga progressiva: da para aumentar peso, ao contrario da prancha. Pense em aproximar o esterno do umbigo."},
+ab_polia_sub:{"n":"Reverse Crunch no Banco","m":"Reto abdominal (porcao inferior), obliquos","s":"Deitado no banco, maos segurando a borda atras da cabeca. Joelhos a 90 graus.","e":"Leve os joelhos em direcao ao peito enrolando a pelve para cima, tirando o quadril do banco. Contraia 1s. Desca lento.","er":"Usar impulso das pernas. Nao enrolar a pelve (so mover as pernas).","t":"Sem equipamento. Progride elevando o banco em declinado ou segurando um haltere entre os pes."},
+abducao:{"n":"Abducao de Quadril no Cabo","m":"Gluteo medio, gluteo minimo","s":"Tornozeleira na polia BAIXA, presa no tornozelo da perna de FORA. Fique de lado para o aparelho, mao no apoio.","e":"Abra a perna para o lado ate ~30-45 graus, sem rotacionar o tronco. Contraia 1s no topo. Volte controladamente.","er":"Inclinar o tronco para o lado oposto. Rodar o pe para fora. Carga pesada demais (vira balanco).","t":"ULTIMO exercicio do dia. Nunca antes do bulgaro: gluteo medio pre-fatigado piora a estabilidade no unilateral."},
+abducao_sub:{"n":"Maquina Abdutora","m":"Gluteo medio, gluteo minimo","s":"Sentado na maquina, almofadas na face externa dos joelhos.","e":"Abra as pernas contra a resistencia. Contraia 1-2s. Volte controladamente sem deixar bater.","er":"Usar impulso do tronco. Amplitude parcial.","t":"Mais estavel e mais rapida que o cabo. Se a academia tiver, prefira esta."},
+agacho:{"n":"Agachamento c/ Barra (Low Bar ou High Bar)","m":"Quadriceps, gluteos, eretores, core","s":"Barra apoiada no trapezio (high bar) ou sobre o deltoide posterior (low bar). Pes na largura dos ombros, pontas levemente para fora. Core contraido, peito erguido.","e":"Empurre o quadril para tras e desca controladamente ate as coxas ficarem paralelas ou um pouco abaixo. Joelhos acompanham a linha dos pes. Empurre o chao para subir.","er":"Joelhos colapsando para dentro. Costas arredondando no fundo. Calcanhares saindo do chao. Subir com o quadril primeiro.","t":"Este e o exercicio de maior retorno do plano. Sempre use a gaiola com os pinos de seguranca. Pare a 2-3 reps da falha: nunca treine agachamento ate a falha sozinho."},
+agacho_sub:{"n":"Leg Press","m":"Quadriceps, gluteos","s":"Costas e lombar totalmente apoiadas. Pes na largura dos ombros na plataforma.","e":"Desca ate os joelhos a ~90 graus (ou um pouco mais, sem que a lombar descole). Empurre sem travar os joelhos no topo.","er":"Lombar descolando do apoio no fundo. Travar os joelhos. Amplitude parcial.","t":"Quando a gaiola esta ocupada. Pes mais altos na plataforma aumentam a participacao do gluteo."},
+stiff:{"n":"Stiff c/ Barra","m":"Isquiotibiais, gluteos, eretores","s":"Em pe, barra a frente das coxas, pegada pronada na largura dos ombros. Joelhos levemente flexionados e FIXOS.","e":"Empurre o quadril para tras (hip hinge) deixando a barra descer raspando nas pernas. Desca ate sentir alongamento nos isquiotibiais. Retorne estendendo o quadril e apertando os gluteos.","er":"Arredondar as costas. Flexionar mais os joelhos durante o movimento (vira levantamento terra). Barra longe do corpo.","t":"Amplitude e definida pela sua flexibilidade, nao pelo chao. Pare onde as costas comecariam a arredondar."},
+stiff_sub:{"n":"Stiff c/ Halteres","m":"Isquiotibiais, gluteos, eretores","s":"Em pe, halteres a frente das coxas. Joelhos levemente flexionados.","e":"Mesma mecanica: hip hinge, costas retas, retorne apertando os gluteos.","er":"Mesmos erros. Halteres se afastando das pernas.","t":"Quando a barra esta ocupada. Halteres permitem amplitude um pouco maior."},
+puxada:{"n":"Puxada Frontal (Pulley)","m":"Dorsal, biceps, romboides","s":"Coxas travadas sob a almofada. Pegada pronada um pouco mais larga que os ombros.","e":"Puxe a barra ate o peito alto liderando com os cotovelos para baixo e para tras. Aperte as escapulas. Retorne controladamente com os bracos estendidos.","er":"Inclinar o tronco demais. Puxar com os biceps. Puxar atras da cabeca. Nao estender no final.","t":"Pense em levar os cotovelos aos bolsos de tras da calca."},
+puxada_sub:{"n":"Pulldown c/ Corda","m":"Dorsal, biceps, romboides","s":"Mesmo pulley, corda dupla no lugar da barra.","e":"Puxe a corda ate o peito abrindo as maos nas pontas. Aperte as escapulas.","er":"Mesmos erros da puxada frontal.","t":"Quando a barra esta ocupada. A corda permite rotacao natural do punho."},
+remada_barra:{"n":"Remada Curvada c/ Barra","m":"Dorsal, romboides, trapezio, biceps","s":"Tronco inclinado a ~45 graus, joelhos levemente flexionados. Barra pendurada, pegada pronada. Core contraido.","e":"Puxe a barra ate o abdomen liderando com os cotovelos. Aperte as escapulas 1s. Desca controladamente.","er":"Costas arredondadas. Usar impulso do tronco. Puxar ate o peito em vez do abdomen.","t":"Fundamental para postura e para compensar horas sentado. Se a lombar cansar antes das costas, reduza a carga."},
+remada_barra_sub:{"n":"Remada c/ Halteres (Bilateral)","m":"Dorsal, romboides, trapezio, biceps","s":"Tronco a ~45 graus, haltere em cada mao pendurados.","e":"Puxe ambos os halteres ate o abdomen. Aperte as escapulas. Desca.","er":"Mesmos erros. Rotacionar o tronco.","t":"Quando a barra esta ocupada. Mais liberdade de movimento e menos estresse na lombar."},
+facepull:{"n":"Face Pull no Cabo","m":"Deltoides posterior, romboides, rotadores externos","s":"Polia na altura do rosto, corda dupla. Pegada neutra, um pe a frente.","e":"Puxe a corda em direcao ao rosto abrindo os cotovelos para os lados. Termine com as maos ao lado das orelhas. Aperte as escapulas 1s.","er":"Carga pesada demais. Nao abrir os cotovelos. Inclinar o tronco para tras.","t":"Essencial para saude do ombro e para corrigir ombros enrolados. Carga leve, reps altas, execucao limpa."},
+facepull_sub:{"n":"Reverse Fly c/ Halteres (Inclinado)","m":"Deltoides posterior, romboides","s":"Banco a ~30 graus, deite de barriga para baixo. Halteres pendurados, palmas viradas uma para a outra.","e":"Eleve os bracos para os lados ate a altura dos ombros. Aperte as escapulas. Desca controladamente.","er":"Usar impulso. Subir acima dos ombros. Carga pesada.","t":"Quando o cabo esta ocupado. Mesmo padrao do face pull."},
+pant_sent:{"n":"Panturrilha Sentado c/ Haltere","m":"Soleo","s":"Sentado num banco, pontas dos pes num step ou degrau, joelhos a ~90 graus. Haltere pesado apoiado sobre os joelhos (use uma toalha para nao machucar).","e":"Desca os calcanhares ao maximo. Suba na ponta dos pes ao maximo. Segure 1-2s no topo.","er":"Amplitude parcial. Haltere escorregando. Estender as pernas (desativa o soleo).","t":"Joelho flexionado isola o soleo, que suporta mais carga que o gastrocnemio na corrida. Faca unilateral se precisar de mais carga relativa. Reps altas: 15-20."},
+pant_sent_sub:{"n":"Panturrilha no Degrau, Joelhos Flexionados","m":"Soleo","s":"Em pe num degrau, calcanhares suspensos, joelhos flexionados a ~30 graus e MANTIDOS assim. Haltere numa mao.","e":"Sem mudar o angulo do joelho, desca os calcanhares ao maximo e suba ao maximo. Segure 1-2s.","er":"Estender os joelhos durante o movimento. Amplitude parcial.","t":"Quando nao houver banco livre. Joelho flexionado e o que faz o soleo trabalhar."},
+rosca_martelo:{"n":"Rosca Martelo c/ Halteres","m":"Biceps, braquial, braquiorradial","s":"Em pe, haltere em cada mao, palmas viradas uma para a outra (pegada neutra). Cotovelos ao lado do corpo.","e":"Flexione os cotovelos mantendo a pegada neutra. Contraia 1s no topo. Desca controladamente ate a extensao completa.","er":"Balancar o corpo. Cotovelos indo para frente. Carga excessiva.","t":"Pegada neutra recruta mais o braquial e o antebraco, e o braquial empurra o biceps para cima, aumentando a espessura do braco."},
+rosca_martelo_sub:{"n":"Rosca Concentrada","m":"Biceps (pico)","s":"Sentado, cotovelo apoiado na face interna da coxa. Haltere em uma mao.","e":"Flexione o cotovelo. Contraia 1s. Desca controladamente. Complete um lado antes de trocar.","er":"Impulso do corpo. Tirar o cotovelo da coxa.","t":"Isola o biceps completamente. Bom quando falta espaco."},
+encolhimento:{"n":"Encolhimento c/ Halteres","m":"Trapezio superior","s":"Em pe, haltere em cada mao ao lado do corpo. Bracos estendidos, ombros relaxados para baixo.","e":"Eleve os ombros direto para CIMA, em direcao as orelhas, o mais alto possivel. Segure 1-2s no topo. Desca controladamente ate alongar o trapezio.","er":"Rodar os ombros (nao faz nada e estressa a articulacao). Flexionar os cotovelos. Amplitude minima com carga excessiva.","t":"Faca na sexta, depois de stiff, remada e face pull: o trapezio ja esta quente e voce economiza aquecimento. Segure no topo, e onde o musculo trabalha."},
+encolhimento_sub:{"n":"Encolhimento na Barra","m":"Trapezio superior","s":"Barra a frente das coxas, pegada pronada na largura dos ombros.","e":"Eleve os ombros direto para cima. Segure 1-2s. Desca controladamente.","er":"Rodar os ombros. Usar impulso das pernas.","t":"Permite mais carga total que halteres. Alternativa quando os halteres pesados estao ocupados."},
+supino_inc:{"n":"Supino Inclinado c/ Halteres","m":"Peitoral superior, deltoides anterior, triceps","s":"Banco a ~30 graus (nao passe de 45). Pes firmes. Halteres acima do peito, escapulas retraidas.","e":"Desca ate os cotovelos na linha do peito. Empurre para cima aproximando os halteres levemente.","er":"Banco acima de 45 graus (vira desenvolvimento). Lombar arqueada. Escapulas soltas.","t":"30 graus e o angulo com melhor relacao entre peitoral superior e ombro. Acima disso o deltoide rouba o trabalho."},
+supino_inc_sub:{"n":"Flexao Inclinada (Pes Elevados)","m":"Peitoral superior, deltoides, triceps, core","s":"Maos no chao na largura dos ombros. Pes elevados num banco.","e":"Desca ate o peito quase tocar o chao mantendo o corpo reto. Empurre de volta.","er":"Quadril subindo ou caindo. Nao descer o suficiente.","t":"Sem equipamento. Pes mais altos = mais enfase no peitoral superior."},
+remada_uni:{"n":"Remada Unilateral c/ Haltere","m":"Dorsal, romboides, biceps","s":"Joelho e mao apoiados no banco, tronco paralelo ao chao. Haltere na outra mao, braco estendido.","e":"Puxe o haltere ate o quadril liderando com o cotovelo. Aperte a escapula 1s. Desca ate alongar. Complete um lado antes de trocar.","er":"Rotacionar o tronco para ajudar. Puxar em direcao ao ombro. Usar impulso.","t":"Corrige assimetrias entre os lados. Mantenha o core firme e o quadril nivelado."},
+remada_uni_sub:{"n":"Remada Curvada Unilateral em Pe","m":"Dorsal, romboides, biceps","s":"Em pe, tronco a ~45 graus, mao livre apoiada no joelho ou no banco. Haltere na outra mao.","e":"Mesma mecanica: puxe ate o quadril, aperte a escapula, desca.","er":"Mesmos erros. Lombar arredondando.","t":"Quando o banco esta ocupado. Exige mais estabilidade do core."},
+crucifixo_cabo:{"n":"Crucifixo no Cabo","m":"Peitoral (enfase no alongamento e na aducao)","s":"Duas polias na altura dos ombros ou um pouco acima. Um pe a frente, tronco levemente inclinado. Bracos abertos, cotovelos com leve flexao FIXA.","e":"Junte as maos a frente do peito num arco, como se abracasse alguem. Contraia 1-2s no ponto de maior aproximacao. Abra controladamente ate sentir o alongamento no peitoral.","er":"Flexionar e estender os cotovelos (vira supino). Carga pesada demais. Amplitude curta na abertura.","t":"O cabo mantem tensao no ponto de maior encurtamento, coisa que o halter nao faz. Por isso ele complementa o supino em vez de repetir."},
+crucifixo_cabo_sub:{"n":"Crucifixo c/ Halteres no Banco","m":"Peitoral","s":"Banco plano ou a 30 graus. Halteres acima do peito, cotovelos com leve flexao fixa.","e":"Abra os bracos em arco ate sentir alongamento no peitoral. Junte de volta apertando o peito.","er":"Descer demais (estresse no ombro). Flexionar os cotovelos. Carga pesada.","t":"Quando as polias estao ocupadas. Carga menor que no cabo: a tensao cai no topo."},
+elev_lat_cabo:{"n":"Elevacao Lateral no Cabo (Unilateral)","m":"Deltoides medial","s":"Polia BAIXA, pegada com a mao do lado oposto ao aparelho, cabo passando a frente do corpo. Mao livre num apoio.","e":"Eleve o braco para o lado ate a altura do ombro, cotovelo levemente flexionado e fixo. Contraia 1s. Desca controladamente resistindo.","er":"Subir acima do ombro. Encolher o ombro. Usar impulso do tronco. Carga pesada.","t":"O cabo mantem tensao desde o inicio do movimento, onde o halter praticamente nao oferece resistencia. E o motivo de esta versao render mais para o deltoide medial."},
+elev_lat_cabo_sub:{"n":"Elevacao Lateral Sentado c/ Halteres","m":"Deltoides medial","s":"Sentado num banco sem encosto. Halteres ao lado do corpo, palmas para dentro.","e":"Eleve para os lados ate a altura dos ombros. Cotovelos fixos. Desca controladamente.","er":"Subir acima dos ombros. Impulso. Encolher os ombros.","t":"Sentado elimina o balanco do corpo e forca execucao estrita. Se precisa balancar, o peso esta alto."},
+rosca_inc:{"n":"Rosca Inclinada c/ Halteres","m":"Biceps (enfase na cabeca longa)","s":"Banco inclinado a ~45-60 graus. Deite de costas, bracos pendurados atras da linha do tronco, palmas para frente.","e":"Flexione os cotovelos sem trazer os bracos para frente. Contraia 1s. Desca ate a extensao completa sentindo o alongamento.","er":"Trazer os cotovelos para frente. Nao estender completamente embaixo. Carga excessiva.","t":"O braco atras do tronco alonga a cabeca longa do biceps na fase inicial, coisa que a rosca em pe nao faz. Use carga menor que na rosca em pe: e normal."},
+rosca_inc_sub:{"n":"Rosca Martelo Sentado","m":"Biceps, braquial, braquiorradial","s":"Sentado num banco com encosto. Haltere em cada mao, pegada neutra.","e":"Flexione os cotovelos mantendo a pegada neutra. Contraia 1s. Desca controladamente.","er":"Balancar. Cotovelos indo para frente.","t":"Quando o banco inclinado esta ocupado. Sentado elimina o impulso das pernas."},
+tri_polia:{"n":"Triceps na Polia (Barra Reta)","m":"Triceps (cabeca lateral e medial)","s":"Polia ALTA com barra reta ou V. Pegada pronada, cotovelos ao lado do corpo e FIXOS. Tronco levemente inclinado a frente.","e":"Estenda os cotovelos ate os bracos ficarem retos. Contraia 1s embaixo. Volte controladamente ate ~90 graus.","er":"Cotovelos se afastando do corpo. Usar o tronco para empurrar. Nao estender completamente.","t":"Com o cotovelo ao lado do corpo, este exercicio pega bem lateral e medial. E o par natural do overhead da terca, que cobre a cabeca longa. Juntos cobrem o triceps inteiro."},
+tri_polia_sub:{"n":"Mergulho entre Bancos","m":"Triceps, deltoides anterior, peitoral","s":"Maos na borda de um banco atras de voce, dedos para frente. Pes no chao (mais facil) ou apoiados em outro banco (mais dificil).","e":"Desca flexionando os cotovelos ate ~90 graus, cotovelos apontando para TRAS. Empurre para subir.","er":"Cotovelos abrindo para os lados. Descer abaixo de 90 graus (estresse na capsula anterior do ombro). Ombros subindo.","t":"Nao desca demais: o mergulho no banco e o unico exercicio deste plano com ressalva mecanica real no ombro. Use so quando a polia estiver ocupada e pare a 90 graus."}
 };
 
-const DAYS={terca:{label:"TERCA",subtitle:"Full Body A - Empurrar + Quadri",type:"academia",exercises:[
-{id:"goblet",sub:"goblet_sub",sets:3,reps:"10"},{id:"supino",sub:"supino_sub",sets:3,reps:"10"},
-{id:"desenv",sub:"desenv_sub",sets:3,reps:"10"},{id:"hipthrust",sub:"hipthrust_sub",sets:3,reps:"12"},
-{id:"pallof",sub:"pallof_sub",sets:2,reps:"10/lado"},{id:"panturrilha",sub:"panturrilha_sub",sets:3,reps:"15"},
-{id:"triceps_testa",sub:"triceps_testa_sub",sets:2,reps:"12"}]},
-quarta:{label:"QUARTA",subtitle:"Corrida Qualidade",type:"corrida",workout:"Sem 1: Fartlek 6x(2min forte+2min trote) | Sem 2: Hill sprints 8x30s | Sem 3: Tempo run 20min | Sem 4: Facil zona 2"},
-sexta:{label:"SEXTA",subtitle:"Full Body B - Puxar + Posterior",type:"academia",exercises:[
-{id:"stiff",sub:"stiff_sub",sets:3,reps:"10"},{id:"puxada",sub:"puxada_sub",sets:3,reps:"10"},
-{id:"remada_barra",sub:"remada_barra_sub",sets:3,reps:"10"},{id:"facepull",sub:"facepull_sub",sets:3,reps:"15"},
-{id:"deadbug",sub:"deadbug_sub",sets:2,reps:"8/lado"},{id:"panturrilha_sent",sub:"panturrilha_sent_sub",sets:3,reps:"15"},
-{id:"rosca_martelo",sub:"rosca_martelo_sub",sets:2,reps:"12"}]},
-sabado:{label:"SABADO",subtitle:"Full Body C - Unilateral + Forca",type:"academia",exercises:[
-{id:"bulgaro",sub:"bulgaro_sub",sets:3,reps:"10/lado"},{id:"supino_inc",sub:"supino_inc_sub",sets:3,reps:"10"},
-{id:"remada_uni",sub:"remada_uni_sub",sets:3,reps:"10/lado"},{id:"elev_lat",sub:"elev_lat_sub",sets:3,reps:"12"},
-{id:"hipthrust_uni",sub:"hipthrust_uni_sub",sets:2,reps:"12/lado"},{id:"farmer",sub:"farmer_sub",sets:3,reps:"30m"},
-{id:"mergulho",sub:"mergulho_sub",sets:2,reps:"12"}]},
-domingo:{label:"DOMINGO",subtitle:"Corrida Longa",type:"corrida",workout:"Pace 5:50-6:20/km conversacional. Hidratacao a cada 30min."}};
+const DAYS={
+terca:{label:"TERCA",subtitle:"Inferiores Moderado + Empurrar",type:"academia",note:"Superserie sugerida: exercicios 5 e 6 (panturrilha + triceps overhead), e 7 e 8 (abdominal + abducao).",exercises:[{id:"bulgaro",sub:"bulgaro_sub",sets:3,reps:"8-10/lado"},{id:"supino",sub:"supino_sub",sets:3,reps:"6-10"},{id:"desenv",sub:"desenv_sub",sets:3,reps:"8-10"},{id:"pullthrough",sub:"pullthrough_sub",sets:3,reps:"12-15"},{id:"pant_pe",sub:"pant_pe_sub",sets:3,reps:"12-15"},{id:"tri_overhead",sub:"tri_overhead_sub",sets:3,reps:"10-15"},{id:"ab_polia",sub:"ab_polia_sub",sets:3,reps:"12-15"},{id:"abducao",sub:"abducao_sub",sets:2,reps:"15/lado"}]},
+quarta:{label:"QUARTA",subtitle:"Corrida Facil (Zona 2)",type:"corrida",workout:"Corrida FACIL zona 2, 30-40 min. Ritmo conversacional (6:15-6:45/km). Nao acelere: este treino existe para nao competir com a hipertrofia."},
+sexta:{label:"SEXTA",subtitle:"Inferiores Pesado + Puxar",type:"academia",note:"Superserie sugerida: exercicios 7 e 8 (rosca martelo + encolhimento).",exercises:[{id:"agacho",sub:"agacho_sub",sets:3,reps:"6-8"},{id:"stiff",sub:"stiff_sub",sets:3,reps:"8-10"},{id:"puxada",sub:"puxada_sub",sets:3,reps:"8-10"},{id:"remada_barra",sub:"remada_barra_sub",sets:3,reps:"8-10"},{id:"facepull",sub:"facepull_sub",sets:3,reps:"12-15"},{id:"pant_sent",sub:"pant_sent_sub",sets:3,reps:"15-20"},{id:"rosca_martelo",sub:"rosca_martelo_sub",sets:3,reps:"10-12"},{id:"encolhimento",sub:"encolhimento_sub",sets:3,reps:"12-15"}]},
+sabado:{label:"SABADO",subtitle:"Tronco Completo",type:"academia",note:"Superserie sugerida: 5 e 6 (rosca inclinada + triceps na polia).",exercises:[{id:"supino_inc",sub:"supino_inc_sub",sets:3,reps:"8-10"},{id:"remada_uni",sub:"remada_uni_sub",sets:3,reps:"8-10/lado"},{id:"crucifixo_cabo",sub:"crucifixo_cabo_sub",sets:3,reps:"12-15"},{id:"elev_lat_cabo",sub:"elev_lat_cabo_sub",sets:3,reps:"12-15"},{id:"rosca_inc",sub:"rosca_inc_sub",sets:3,reps:"10-12"},{id:"tri_polia",sub:"tri_polia_sub",sets:3,reps:"10-15"}]},
+domingo:{label:"DOMINGO",subtitle:"Corrida Longa",type:"corrida",workout:"Longao 14 km, pace 5:50-6:20/km conversacional. Ate meados de setembro nao passe de 14 km por causa do calor. Saia antes das 9h. Hidratacao a cada 30 min."}};
 const ORDER=["terca","quarta","sexta","sabado","domingo"];
 
 const LS={
   load(wk){try{return JSON.parse(localStorage.getItem("t:"+wk))}catch{return null}},
   save(wk,d){try{localStorage.setItem("t:"+wk,JSON.stringify(d))}catch{}},
-  weeks(){const k=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key.startsWith("t:"))k.push(key.slice(2))}return k.sort().reverse()},
+  weeks(){const k=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key.startsWith("t:")&&key!=="t:lw")k.push(key.slice(2))}return k.sort().reverse()},
   lw(){try{return JSON.parse(localStorage.getItem("t:lw"))||{}}catch{return{}}},
   slw(d){try{localStorage.setItem("t:lw",JSON.stringify(d))}catch{}}
 };
 
+// topo da faixa de reps: "8-10/lado" -> 10 ; "15/lado" -> 15
+function topo(reps){const m=String(reps).match(/(\d+)\s*(?:-\s*(\d+))?/);if(!m)return null;return +(m[2]||m[1])}
+
 function wkId(d){const dt=new Date(d),day=dt.getDay(),diff=dt.getDate()-day+(day===0?-6:1);const m=new Date(dt.setDate(diff));return`${m.getFullYear()}-W${String(Math.ceil(((m-new Date(m.getFullYear(),0,1))/864e5+1)/7)).padStart(2,"0")}`}
 function fmtW(wk){const[y,w]=wk.split("-W");const j=new Date(+y,0,1),days=(+w-1)*7;const ws=new Date(j);ws.setDate(j.getDate()+days-j.getDay()+1);const we=new Date(ws);we.setDate(ws.getDate()+6);const f=d=>`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;return`${f(ws)} - ${f(we)}`}
-function emptyW(){const lw=LS.lw(),d={};ORDER.forEach(dk=>{const c=DAYS[dk];
-  if(c.type==="academia"){d[dk]={done:false,notes:"",swaps:{},exercises:c.exercises.map(ex=>{
-    const eid=ex.id;return{id:eid,sets:Array.from({length:ex.sets},()=>({weight:lw[eid]||"",reps:""}))}})}}
-  else d[dk]={done:false,distance:"",time:"",pace:"",notes:""}});return d}
+
+function emptyDay(dk){const c=DAYS[dk],lw=LS.lw();
+  if(c.type==="academia")return{done:false,notes:"",swaps:{},exercises:c.exercises.map(ex=>({id:ex.id,sets:Array.from({length:ex.sets},()=>({weight:lw[ex.id]||"",reps:""}))}))};
+  return{done:false,distance:"",time:"",pace:"",notes:""}}
+function emptyW(){const d={};ORDER.forEach(dk=>{d[dk]=emptyDay(dk)});return d}
+
+// Migracao v4: os exercicios mudaram. Reconstroi qualquer dia cuja estrutura
+// nao corresponda mais a configuracao atual, preservando o resto da semana.
+function normalize(data){ORDER.forEach(dk=>{const c=DAYS[dk],dd=data[dk];
+  if(!dd){data[dk]=emptyDay(dk);return}
+  if(c.type!=="academia")return;
+  if(!dd.swaps)dd.swaps={};
+  const bad=!Array.isArray(dd.exercises)||dd.exercises.length!==c.exercises.length||
+    c.exercises.some((cfg,i)=>dd.exercises[i]?.id!==cfg.id||dd.exercises[i]?.sets?.length!==cfg.sets);
+  if(bad){const keep={};if(Array.isArray(dd.exercises))dd.exercises.forEach(e=>{keep[e.id]=e});
+    dd.exercises=c.exercises.map(cfg=>{const old=keep[cfg.id];
+      return{id:cfg.id,sets:Array.from({length:cfg.sets},(_,i)=>old?.sets?.[i]||{weight:LS.lw()[cfg.id]||"",reps:""})}})}
+});return data}
 
 let S={week:wkId(new Date()),data:null,active:null,view:"week"};
-S.data=LS.load(S.week)||emptyW();
-// Migrate old data: add swaps if missing
-ORDER.forEach(dk=>{if(DAYS[dk].type==="academia"&&S.data[dk]&&!S.data[dk].swaps)S.data[dk].swaps={}});
+S.data=normalize(LS.load(S.week)||emptyW());
 
 let svT=null;
 function save(){clearTimeout(svT);svT=setTimeout(()=>{
@@ -168,7 +184,7 @@ function save(){clearTimeout(svT);svT=setTimeout(()=>{
   const ind=document.getElementById("si");if(ind){ind.classList.add("active");setTimeout(()=>ind.classList.remove("active"),600)}
 },300)}
 
-function setW(wk){S.week=wk;S.data=LS.load(wk)||emptyW();ORDER.forEach(dk=>{if(DAYS[dk].type==="academia"&&S.data[dk]&&!S.data[dk].swaps)S.data[dk].swaps={}});S.active=null;S.view="week";render()}
+function setW(wk){S.week=wk;S.data=normalize(LS.load(wk)||emptyW());S.active=null;S.view="week";render()}
 function navW(dir){const[y,w]=S.week.split("-W").map(Number);let nw=w+dir,ny=y;if(nw<1){ny--;nw=52}if(nw>52){ny++;nw=1}setW(`${ny}-W${String(nw).padStart(2,"0")}`)}
 
 function h(tag,a,...ch){const el=document.createElement(tag);if(a)Object.entries(a).forEach(([k,v])=>{if(k.startsWith("on"))el[k]=v;else if(k==="className")el.className=v;else if(k==="style"&&typeof v==="object")Object.assign(el.style,v);else el.setAttribute(k,v)});ch.flat().forEach(c=>{if(c!=null)el.appendChild(typeof c==="string"?document.createTextNode(c):c)});return el}
@@ -178,6 +194,21 @@ function showG(id){const g=EX[id];if(!g)return;const close=()=>document.getEleme
   document.body.appendChild(h("div",{id:"gm",className:"modal-bg",onclick:close},h("div",{className:"modal",onclick:e=>e.stopPropagation()},
     h("div",{className:"modal-header"},h("div",{className:"modal-title"},g.n),h("button",{className:"modal-close",onclick:close},"\u2715")),
     ...secs.map(s=>h("div",{className:"guide-section"},h("div",{className:"guide-label",style:{color:s.c}},s.l),h("div",{className:"guide-text",style:{borderLeftColor:s.c+"33"}},s.t))))))}
+
+function showDP(){const close=()=>document.getElementById("dpm")?.remove();
+  const sec=(l,c,...body)=>h("div",{className:"guide-section"},h("div",{className:"guide-label",style:{color:c}},l),h("div",{className:"guide-text",style:{borderLeftColor:c+"33"}},...body));
+  const tbl=h("table",{className:"dp-tbl"},
+    h("tr",{},h("th",{},"SEM"),h("th",{},"CARGA"),h("th",{},"REPS"),h("th",{},"ACAO")),
+    ...[["1","20kg","10/9/8","mantem"],["2","20kg","11/10/10","mantem"],["3","20kg","12/12/11","falta 1 serie"],["4","20kg","12/12/12","SOBE"],["5","22.5kg","9/8/8","recomeca"]]
+      .map(r=>h("tr",{className:r[3]==="SOBE"?"hit":""},...r.map(x=>h("td",{},x)))));
+  document.body.appendChild(h("div",{id:"dpm",className:"modal-bg",onclick:close},h("div",{className:"modal",onclick:e=>e.stopPropagation()},
+    h("div",{className:"modal-header"},h("div",{className:"modal-title"},"Dupla Progressao"),h("button",{className:"modal-close",onclick:close},"\u2715")),
+    sec("A REGRA UNICA","var(--gold)","A faixa de reps (ex: 3x8-12) nao e uma meta a cumprir, e um resultado a medir. So aumente a carga quando fechar o TOPO da faixa em TODAS as series, com 2-3 reps na reserva. Enquanto nao chegar la, mantenha a carga e progrida somando reps."),
+    sec("EXEMPLO (SUPINO, FAIXA 8-12)","var(--blue)",tbl,h("div",{style:{marginTop:"6px"}},"Na semana 5 as reps caem de 12 para 8 e isso e SUCESSO: voce esta movendo mais peso que na semana 1 e o volume total subiu.")),
+    sec("RIR 2-3","var(--red)","Pare a serie quando ainda restarem 2 ou 3 reps possiveis. Se a serie do topo foi ate a falha, ela NAO conta como fechada. Falha em compostos gera muito mais fadiga que estimulo, e voce tem corrida para recuperar."),
+    sec("FAIXAS POR TIPO","var(--green)","Compostos pesados 6-10 (agachamento, stiff, supino, remada, puxada, desenvolvimento). Isolados 10-15 (elevacao lateral, crucifixo, triceps, biceps, face pull, abdominal). Panturrilha sentado 15-20."),
+    sec("INCREMENTOS","var(--orange)","Ao fechar a faixa: +2 a 2.5kg em superiores, +5kg em inferiores. Se cair abaixo do minimo da faixa com a carga nova, volte para a anterior e some mais 1-2 semanas de reps."),
+    sec("SEM REGISTRO NAO FUNCIONA","var(--purple)","Anote toda serie de todo treino. O contador embaixo de cada exercicio mostra quantas series ja fecharam o topo da faixa: quando aparecer verde em todas, sobe a carga."))))}
 
 function parseSec(t){const p=t.split(":");if(p.length===3)return(+p[0])*3600+(+p[1])*60+(+p[2]);if(p.length===2)return(+p[0])*60+(+p[1]);return 0}
 function calcP(dd){const dist=parseFloat((dd.distance||"").replace(",","."));const sec=parseSec(dd.time||"");
@@ -191,15 +222,16 @@ function doExport(){const close=()=>document.getElementById("exm")?.remove();let
     h("div",{className:"export-row"},h("span",{className:"field-label",style:{minWidth:"60px"}},"De:"),h("input",{type:"date",onchange:e=>from=e.target.value})),
     h("div",{className:"export-row"},h("span",{className:"field-label",style:{minWidth:"60px"}},"Ate:"),h("input",{type:"date",onchange:e=>to=e.target.value})),
     h("button",{className:"export-btn",onclick:()=>{
-      const weeks=LS.weeks();let lines=[["Semana","Dia","Tipo","Exercicio","Serie","Carga (kg)","Reps","Distancia","Tempo","Pace","Notas"]];
+      const weeks=LS.weeks();let lines=[["Semana","Dia","Tipo","Exercicio","Faixa","Serie","Carga (kg)","Reps","Distancia","Tempo","Pace","Notas"]];
       weeks.forEach(wk=>{if(from||to){const[y,w]=wk.split("-W");const j=new Date(+y,0,1);const ws=new Date(j);ws.setDate(j.getDate()+(+w-1)*7-j.getDay()+1);
         const d8=ws.toISOString().slice(0,10);if(from&&d8<from)return;if(to&&d8>to)return}
         const d=LS.load(wk);if(!d)return;
         ORDER.forEach(dk=>{const cfg=DAYS[dk],dd=d[dk];if(!dd||!dd.done)return;
-          if(cfg.type==="academia")dd.exercises.forEach((ex,i)=>{const cfgEx=cfg.exercises[i];const isSwap=dd.swaps&&dd.swaps[cfgEx.id];
+          if(cfg.type==="academia"){if(!Array.isArray(dd.exercises))return;
+            dd.exercises.forEach((ex,i)=>{const cfgEx=cfg.exercises[i];if(!cfgEx)return;const isSwap=dd.swaps&&dd.swaps[cfgEx.id];
             const name=EX[isSwap?cfgEx.sub:cfgEx.id]?.n||ex.id;
-            ex.sets.forEach((s,si)=>{lines.push([wk,cfg.label,cfg.subtitle,name,"S"+(si+1),s.weight||"",s.reps||"","","","",si===0?dd.notes:""])})});
-          else lines.push([wk,cfg.label,cfg.subtitle,"","","","",dd.distance||"",dd.time||"",dd.pace||"",dd.notes||""])})});
+            ex.sets.forEach((s,si)=>{lines.push([wk,cfg.label,cfg.subtitle,name,cfgEx.sets+"x"+cfgEx.reps,"S"+(si+1),s.weight||"",s.reps||"","","","",si===0?dd.notes:""])})})}
+          else lines.push([wk,cfg.label,cfg.subtitle,"","","","","",dd.distance||"",dd.time||"",dd.pace||"",dd.notes||""])})});
       if(lines.length<=1){alert("Nenhum treino concluido no periodo.");return}
       const sep=fmt==="csv"?";":"\t";const blob=new Blob(["\uFEFF"+lines.map(r=>r.join(sep)).join("\n")],{type:"text/"+fmt+";charset=utf-8"});
       const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="training_log."+(fmt==="csv"?"csv":"txt");a.click();close()
@@ -207,25 +239,39 @@ function doExport(){const close=()=>document.getElementById("exm")?.remove();let
 
 function rAcad(dk){const cfg=DAYS[dk],dd=S.data[dk];
   return h("div",{className:"detail"},
+    cfg.note?h("div",{className:"day-note"},cfg.note):null,
     ...cfg.exercises.map((cfgEx,ei)=>{
       const isSwap=dd.swaps&&dd.swaps[cfgEx.id];
       const activeId=isSwap?cfgEx.sub:cfgEx.id;
       const exInfo=EX[activeId]||{n:activeId};
+      const tp=topo(cfgEx.reps);
+      const sets=dd.exercises[ei].sets;
+      const fechou=tp?sets.filter(s=>s.weight&&parseInt(s.reps,10)>=tp).length:0;
+      const todas=tp&&fechou===sets.length;
       return h("div",{className:"ex-row"},
         h("div",{className:"ex-header"},
           h("div",{style:{flex:1,minWidth:0}},
             isSwap?h("div",{className:"swap-label"},"SUBSTITUTO"):null,
-            h("span",{className:"ex-name"},exInfo.n+" ",h("span",{className:"ex-reps"},"("+cfgEx.reps+")"))),
+            h("span",{className:"ex-name"},exInfo.n+" ",h("span",{className:"ex-reps"},"("+cfgEx.sets+"x"+cfgEx.reps+")"))),
           h("div",{className:"ex-btns"},
             h("button",{className:"swap-btn"+(isSwap?" active":""),onclick:e=>{e.stopPropagation();
               if(!dd.swaps)dd.swaps={};dd.swaps[cfgEx.id]=!isSwap;save();render()
             }},"\u21C4"),
             h("button",{className:"guide-btn",onclick:e=>{e.stopPropagation();showG(activeId)}},"?"))
         ),
+        tp?h("div",{className:"target"+(todas?" hit":""),id:"tg-"+dk+"-"+ei},
+          "Meta para subir carga: ",h("b",{},cfgEx.sets+" series de "+tp)," com RIR 2-3  |  fechadas: ",h("b",{},fechou+"/"+sets.length)):null,
         h("div",{className:"sets-grid"},h("div",{className:"set-label"},""),h("div",{className:"set-label head"},"Carga"),h("div",{className:"set-label head"},"Reps"),
-          ...dd.exercises[ei].sets.flatMap((s,si)=>[h("div",{className:"set-label num"},"S"+(si+1)),
-            h("input",{className:"inp",type:"text",inputMode:"decimal",placeholder:"-",value:s.weight,oninput:e=>{dd.exercises[ei].sets[si].weight=e.target.value;save()}}),
-            h("input",{className:"inp",type:"text",inputMode:"numeric",placeholder:cfgEx.reps,value:s.reps,oninput:e=>{dd.exercises[ei].sets[si].reps=e.target.value;save()}})])))
+          ...sets.flatMap((s,si)=>[h("div",{className:"set-label num"},"S"+(si+1)),
+            h("input",{className:"inp",type:"text",inputMode:"decimal",placeholder:"-",value:s.weight,
+              oninput:e=>{sets[si].weight=e.target.value;save();
+                if(tp){const n=sets.filter(x=>x.weight&&parseInt(x.reps,10)>=tp).length,tg=document.getElementById("tg-"+dk+"-"+ei);
+                  if(tg){tg.querySelectorAll("b")[1].textContent=n+"/"+sets.length;tg.classList.toggle("hit",n===sets.length)}}}}),
+            h("input",{className:"inp"+(tp&&parseInt(s.reps,10)>=tp?" ok":""),type:"text",inputMode:"numeric",placeholder:cfgEx.reps,value:s.reps,
+              oninput:e=>{sets[si].reps=e.target.value;save();
+                if(tp){e.target.classList.toggle("ok",parseInt(e.target.value,10)>=tp);
+                  const n=sets.filter(x=>x.weight&&parseInt(x.reps,10)>=tp).length,tg=document.getElementById("tg-"+dk+"-"+ei);
+                  if(tg){tg.querySelectorAll("b")[1].textContent=n+"/"+sets.length;tg.classList.toggle("hit",n===sets.length)}}}})])))
     }),
     h("textarea",{className:"notes",placeholder:"Notas...",value:dd.notes,oninput:e=>{dd.notes=e.target.value;save()}}),
     h("button",{className:"check-btn"+(dd.done?" done":""),onclick:()=>{dd.done=!dd.done;save();render()}},dd.done?"\u2713 CONCLUIDO":"MARCAR CONCLUIDO"))}
@@ -244,6 +290,7 @@ function rCorr(dk){const cfg=DAYS[dk],dd=S.data[dk];
 function render(){const app=document.getElementById("app");const done=ORDER.filter(d=>S.data[d]?.done).length;app.innerHTML="";
   app.appendChild(h("div",{className:"header"},
     h("div",{className:"save-ind",id:"si"},"salvando..."),h("h1",{},"TRAINING LOG"),
+    h("div",{className:"block-tag"},"BLOCO HIPERTROFIA v4"),
     h("div",{className:"week-nav"},h("button",{className:"nav-btn",onclick:()=>navW(-1)},"\u25C0"),h("span",{className:"week-label"},fmtW(S.week)),h("button",{className:"nav-btn",onclick:()=>navW(1)},"\u25B6")),
     h("div",{className:"prog-bar"},h("div",{className:"prog-fill",style:{width:(done/5*100)+"%"}})),h("div",{className:"prog-text"},done+"/5 treinos")));
   if(S.view==="week")ORDER.forEach(dk=>{const cfg=DAYS[dk],dd=S.data[dk],ia=S.active===dk;
@@ -256,6 +303,7 @@ function render(){const app=document.getElementById("app");const done=ORDER.filt
       ...wks.slice(0,20).map(wk=>h("div",{className:"hist-week"+(wk===S.week?" current":""),onclick:()=>setW(wk)},
         h("span",{style:{fontSize:"11px",color:wk===S.week?"var(--gold)":"var(--gray)"}},fmtW(wk)),h("span",{style:{fontSize:"10px",color:"var(--dim)"}},wk)))))}
   app.appendChild(h("div",{className:"bottom-bar"},
+    h("button",{onclick:showDP},"\u2191 PROGRESSAO"),
     h("button",{onclick:()=>{S.view=S.view==="history"?"week":"history";S.active=null;render()}},S.view==="history"?"\u2190 VOLTAR":"HISTORICO"),
     h("button",{onclick:doExport},"\u2B07 EXPORTAR")))}
 render();
